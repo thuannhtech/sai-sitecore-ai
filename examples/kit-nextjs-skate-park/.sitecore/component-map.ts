@@ -53,6 +53,7 @@ import * as BasicForm from 'src/components/forms/BasicForm';
 import * as FooterNavigationColumn from 'src/components/Footer/FooterNavigationColumn';
 import * as Footer from 'src/components/Footer/Footer';
 import * as footerprops from 'src/components/Footer/footer.props';
+import * as FeaturePromo from 'src/components/FeaturePromo/FeaturePromo';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
@@ -118,6 +119,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['FooterNavigationColumn', { ...FooterNavigationColumn }],
   ['Footer', { ...Footer }],
   ['footer', { ...footerprops }],
+  ['FeaturePromo', { ...FeaturePromo }],
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
