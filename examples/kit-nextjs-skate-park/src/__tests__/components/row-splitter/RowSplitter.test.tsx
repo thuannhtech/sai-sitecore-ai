@@ -75,8 +75,48 @@ describe('RowSplitter Component should', () => {
 
   it('handle empty EnabledPlaceholders parameter', () => {
     render(<RowSplitter {...mockRowSplitterPropsEmpty} />);
-    expect(getRowDivs()).toHaveLength(1);
-    expect(screen.getByTestId('placeholder-row-0-{*}')).toBeInTheDocument();
+    expect(getRowDivs()).toHaveLength(0);
+  });
+
+  it('infer enabled rows from rendering.placeholders when EnabledPlaceholders is missing', () => {
+    render(
+      <RowSplitter
+        {...{
+          ...mockRowSplitterProps,
+          params: {
+            DynamicPlaceholderId: '1',
+            Styles1: 'first-row-style',
+            Styles3: 'third-row-style',
+          } as unknown as typeof mockRowSplitterProps.params,
+          rendering: {
+            ...mockRowSplitterProps.rendering,
+            placeholders: {
+              'row-3-1': [{ componentName: 'FeaturePromo' }],
+              'row-1-1': [{ componentName: 'RichText' }],
+            },
+          },
+        }}
+      />
+    );
+
+    const rowDivs = getRowDivs();
+    expect(rowDivs).toHaveLength(2);
+    expect(rowDivs[0]).toHaveClass('first-row-style');
+    expect(rowDivs[1]).toHaveClass('third-row-style');
+    expect(screen.getByTestId('placeholder-row-1-{*}')).toBeInTheDocument();
+    expect(screen.getByTestId('placeholder-row-3-{*}')).toBeInTheDocument();
+  });
+
+  it('not add "undefined" class when styles param is missing', () => {
+    render(
+      <RowSplitter
+        {...{
+          ...mockRowSplitterProps,
+          params: {} as typeof mockRowSplitterProps.params,
+        }}
+      />
+    );
+    expect(getRowSplitterDiv()?.className).toBe('component row-splitter');
   });
 
   it('render container-fluid divs for rows', () => {

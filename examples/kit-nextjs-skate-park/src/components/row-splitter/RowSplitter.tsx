@@ -23,18 +23,49 @@ interface RowSplitterProps extends ComponentProps {
   params: ComponentProps["params"] & RowStyles;
 }
 
+/**
+ * Resolves the enabled row numbers from `EnabledPlaceholders`, falling back to
+ * any `row-<n>-*` placeholders present on `rendering.placeholders` when the
+ * parameter is missing or empty.
+ */
+const getEnabledRowNumbers = (
+  enabledPlaceholders: string | undefined,
+  placeholders: ComponentRendering["placeholders"]
+): RowNumber[] => {
+  const explicitRows = (enabledPlaceholders ?? "")
+    .split(",")
+    .map((value) => Number(value.trim()))
+    .filter((num): num is RowNumber => Number.isInteger(num) && num >= 1 && num <= 8);
+
+  if (explicitRows.length > 0) {
+    return explicitRows;
+  }
+
+  const inferredRows = Object.keys(placeholders ?? {})
+    .map((key) => {
+      const match = /^row-([1-8])-/.exec(key);
+      return match ? (Number(match[1]) as RowNumber) : null;
+    })
+    .filter((num): num is RowNumber => num !== null);
+
+  return Array.from(new Set(inferredRows)).sort((a, b) => a - b);
+};
+
 export const Default = ({
   params,
   rendering,
   page,
 }: RowSplitterProps): JSX.Element => {
-  const enabledPlaceholders = params.EnabledPlaceholders?.split(",") ?? [];
+  const enabledRowNumbers = getEnabledRowNumbers(
+    params.EnabledPlaceholders,
+    rendering.placeholders
+  );
   const id = params.RenderingIdentifier;
+  const containerClass = `component row-splitter ${params.styles ?? ""}`.trimEnd();
 
   return (
-    <div className={`component row-splitter ${params.styles}`} id={id}>
-      {enabledPlaceholders.map((ph, index) => {
-        const num = Number(ph) as RowNumber;
+    <div className={containerClass} id={id}>
+      {enabledRowNumbers.map((num, index) => {
         const placeholderKey = `row-${num}-{*}`;
         const rowStyles = `${params[`Styles${num}`] ?? ""}`.trimEnd();
 
