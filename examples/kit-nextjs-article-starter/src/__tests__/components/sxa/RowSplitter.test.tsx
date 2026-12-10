@@ -211,6 +211,14 @@ describe('RowSplitter Component', () => {
       expect(splitter?.className).not.toContain('undefined');
     });
 
+    it('should handle undefined styles parameter without adding "undefined" class', () => {
+      const { container } = render(<RowSplitter {...propsWithUndefinedParams} />);
+
+      const splitter = container.querySelector('.component.row-splitter');
+      expect(splitter).toHaveClass('component', 'row-splitter');
+      expect(splitter?.className).toBe('component row-splitter');
+    });
+
     it('should handle empty RenderingIdentifier', () => {
       const { container } = render(<RowSplitter {...propsWithoutId} />);
 
@@ -234,9 +242,55 @@ describe('RowSplitter Component', () => {
       const splitter = container.querySelector('.component.row-splitter');
       expect(splitter).toBeInTheDocument();
 
-      // Empty string splits to [''], resulting in one empty row
       const rows = container.querySelectorAll('.component.row-splitter > .container-fluid');
-      expect(rows.length).toBe(1);
+      expect(rows.length).toBe(0);
+    });
+
+    it('should infer enabled rows from rendering.placeholders when EnabledPlaceholders is missing', () => {
+      const propsWithInferredRows = {
+        ...defaultProps,
+        params: {
+          DynamicPlaceholderId: '1',
+          Styles1: 'row-style-1',
+          Styles3: 'row-style-3',
+        },
+        rendering: {
+          ...defaultProps.rendering,
+          placeholders: {
+            'row-3-1': [{ componentName: 'FeaturePromo' }],
+            'row-1-1': [{ componentName: 'RichText' }],
+          },
+        } as unknown as ComponentRendering,
+      };
+
+      const { container } = render(
+        <RowSplitter
+          {...(propsWithInferredRows as unknown as Parameters<typeof RowSplitter>[0])}
+        />
+      );
+
+      const rows = container.querySelectorAll('.component.row-splitter > .container-fluid');
+      expect(rows.length).toBe(2);
+      expect(rows[0]).toHaveClass('container-fluid', 'row-style-1');
+      expect(rows[1]).toHaveClass('container-fluid', 'row-style-3');
+      expect(screen.getByTestId('placeholder-row-1-{*}')).toBeInTheDocument();
+      expect(screen.getByTestId('placeholder-row-3-{*}')).toBeInTheDocument();
+    });
+
+    it('should infer enabled rows from rendering.placeholders when EnabledPlaceholders is empty', () => {
+      const propsWithEmptyParamAndPlaceholders = {
+        ...propsWithNoRows,
+        rendering: {
+          ...propsWithNoRows.rendering,
+          placeholders: {
+            'row-2-1': [{ componentName: 'RichText' }],
+          },
+        } as unknown as ComponentRendering,
+      };
+
+      render(<RowSplitter {...propsWithEmptyParamAndPlaceholders} />);
+
+      expect(screen.getByTestId('placeholder-row-2-{*}')).toBeInTheDocument();
     });
 
     it('should handle undefined EnabledPlaceholders', () => {
