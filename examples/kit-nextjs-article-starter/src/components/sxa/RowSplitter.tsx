@@ -43,8 +43,9 @@ const getEnabledRowNumbers = (
     return explicitRows;
   }
 
-  const inferredRows = Object.keys(placeholders ?? {})
-    .map((key) => {
+  const inferredRows = Object.entries(placeholders ?? {})
+    .filter(([, items]) => Array.isArray(items) && items.length > 0)
+    .map(([key]) => {
       const match = /^row-([1-8])-/.exec(key);
       return match ? (Number(match[1]) as RowNumber) : null;
     })

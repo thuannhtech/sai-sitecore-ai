@@ -92,6 +92,7 @@ describe('RowSplitter Component should', () => {
             ...mockRowSplitterProps.rendering,
             placeholders: {
               'row-3-1': [{ componentName: 'FeaturePromo' }],
+              'row-2-1': [],
               'row-1-1': [{ componentName: 'RichText' }],
             },
           },
