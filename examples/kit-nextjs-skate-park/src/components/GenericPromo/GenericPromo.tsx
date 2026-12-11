@@ -19,36 +19,30 @@ interface DroplinkItem {
   value?: string;
 }
 
-export interface BrotherPromoFields {
+export interface GenericPromoFields {
   Title?: Field<string>;
   Description?: Field<string>;
   Body?: Field<string>;
-  'Desktop Image'?: ImageField;
-  'Mobile Image'?: ImageField;
-  Icon?: Field<string>;
-  'CTA 1 Label'?: Field<string>;
-  'CTA 1 URL'?: LinkField;
-  'CTA 1 Background Color'?: Field<string>;
-  'CTA 1 Text Color'?: Field<string>;
-  'CTA 2 Label'?: Field<string>;
-  'CTA 2 URL'?: LinkField;
-  'CTA 2 Background Color'?: Field<string>;
-  'CTA 2 Text Color'?: Field<string>;
+  'Image 1'?: ImageField;
+  'Image 2'?: ImageField;
+  'CTA Label'?: Field<string>;
+  'CTA URL'?: LinkField;
+  'CTA Background Color'?: Field<string>;
+  'CTA Text Color'?: Field<string>;
   'Background Color'?: Field<string>;
   'Text Color'?: Field<string>;
   'Image Alignment'?: DroplinkItem | Field<string> | null;
-  // Inherited SXA Promo base fields
+  Icon?: Field<string>;
+  // Inherited SXA Promo base fields (fallbacks)
   PromoIcon?: ImageField;
   PromoIcon2?: ImageField;
   PromoText?: Field<string>;
-  PromoText2?: Field<string>;
-  PromoText3?: Field<string>;
   PromoLink?: LinkField;
   [key: string]: unknown;
 }
 
-export type FeaturePromoProps = ComponentProps & {
-  fields?: BrotherPromoFields;
+export type GenericPromoProps = ComponentProps & {
+  fields?: GenericPromoFields;
 };
 
 const hasMediaSrc = (image?: ImageField): boolean => Boolean(image?.value?.src);
@@ -75,7 +69,6 @@ interface CtaButtonProps {
   url?: LinkField;
   bgColor?: Field<string>;
   textColor?: Field<string>;
-  variant?: 'primary' | 'secondary';
   isEditing?: boolean;
 }
 
@@ -84,7 +77,6 @@ const PromoCtaButton = ({
   url,
   bgColor,
   textColor,
-  variant = 'primary',
   isEditing = false,
 }: CtaButtonProps): JSX.Element | null => {
   const href = url?.value?.href;
@@ -94,21 +86,19 @@ const PromoCtaButton = ({
     return null;
   }
 
-  const defaultClass =
-    variant === 'primary'
-      ? 'bg-[#1965e1] text-white'
-      : 'border border-[#1965e1] text-[#1965e1] bg-white';
-
   const customStyle: React.CSSProperties = {
     ...(bgColor?.value ? { backgroundColor: bgColor.value } : {}),
     ...(textColor?.value ? { color: textColor.value } : {}),
   };
 
+  const buttonClasses =
+    'promo-btn inline-flex items-center justify-center rounded-full px-8 py-2.5 min-w-[180px] text-sm md:text-base font-bold bg-[#1965e1] text-white transition-opacity hover:opacity-90';
+
   if (href || isEditing) {
     return (
       <ContentSdkLink
         field={url ?? { value: { href: '' } }}
-        className={`promo-btn inline-flex items-center justify-center rounded-full px-8 py-2.5 min-w-[180px] text-sm md:text-base font-bold transition-opacity hover:opacity-90 ${defaultClass}`}
+        className={buttonClasses}
         style={customStyle}
       >
         {label?.value ? <ContentSdkText field={label} /> : undefined}
@@ -117,49 +107,46 @@ const PromoCtaButton = ({
   }
 
   return (
-    <span
-      className={`promo-btn inline-flex items-center justify-center rounded-full px-8 py-2.5 min-w-[180px] text-sm md:text-base font-bold ${defaultClass}`}
-      style={customStyle}
-    >
+    <span className={buttonClasses} style={customStyle}>
       <ContentSdkText field={label} />
     </span>
   );
 };
 
 const PromoMedia = ({
-  desktopImage,
-  mobileImage,
+  image1,
+  image2,
   isEditing,
   imageClassName,
 }: {
-  desktopImage?: ImageField;
-  mobileImage?: ImageField;
+  image1?: ImageField;
+  image2?: ImageField;
   isEditing: boolean;
   imageClassName: string;
 }): JSX.Element | null => {
-  const hasDesktop = hasMediaSrc(desktopImage) || isEditing;
-  const hasMobile = hasMediaSrc(mobileImage);
+  const hasImage1 = hasMediaSrc(image1) || isEditing;
+  const hasImage2 = hasMediaSrc(image2);
 
-  if (!hasDesktop && !hasMobile) return null;
+  if (!hasImage1 && !hasImage2) return null;
 
   return (
     <>
-      {hasDesktop && desktopImage && (
-        <div className={hasMobile ? 'hidden md:block w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={desktopImage} className={imageClassName} />
+      {hasImage1 && image1 && (
+        <div className={hasImage2 ? 'hidden md:block w-full h-full' : 'block w-full h-full'}>
+          <ContentSdkImage field={image1} className={imageClassName} />
         </div>
       )}
-      {hasMobile && mobileImage && (
-        <div className={hasDesktop ? 'block md:hidden w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={mobileImage} className={imageClassName} />
+      {hasImage2 && image2 && (
+        <div className={hasImage1 ? 'block md:hidden w-full h-full' : 'block w-full h-full'}>
+          <ContentSdkImage field={image2} className={imageClassName} />
         </div>
       )}
     </>
   );
 };
 
-export const Default = (props: FeaturePromoProps): JSX.Element => {
-  const { fields, params, rendering, page } = props;
+export const Default = (props: GenericPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
 
   const styles = `${params?.GridParameters || ''} ${params?.styles || ''}`.trim();
   const id = params?.RenderingIdentifier || undefined;
@@ -167,63 +154,63 @@ export const Default = (props: FeaturePromoProps): JSX.Element => {
 
   if (!fields) {
     return (
-      <section className={`component feature-promo brother-promo h-full ${styles}`.trim()} id={id}>
+      <section className={`component generic-promo h-full ${styles}`.trim()} id={id}>
         <div className="component-content py-8 text-center text-gray-400">
-          {isEditing ? 'FeaturePromo: No datasource assigned' : ''}
+          {isEditing ? 'GenericPromo: No datasource assigned' : ''}
         </div>
       </section>
     );
   }
 
-  const desktopImage = hasMediaSrc(fields['Desktop Image'])
-    ? fields['Desktop Image']
+  const image1 = hasMediaSrc(fields['Image 1'])
+    ? fields['Image 1']
     : fields.PromoIcon;
-  const mobileImage = hasMediaSrc(fields['Mobile Image'])
-    ? fields['Mobile Image']
+  const image2 = hasMediaSrc(fields['Image 2'])
+    ? fields['Image 2']
     : fields.PromoIcon2;
 
   const descriptionField =
     fields.Description?.value || !fields.PromoText?.value
       ? fields.Description
       : fields.PromoText;
-  const cta1Url =
-    fields['CTA 1 URL']?.value?.href || !fields.PromoLink?.value?.href
-      ? fields['CTA 1 URL']
+  const ctaUrl =
+    fields['CTA URL']?.value?.href || !fields.PromoLink?.value?.href
+      ? fields['CTA URL']
       : fields.PromoLink;
 
   const alignment = resolveAlignment(fields['Image Alignment']);
   const isHorizontal =
-    alignment !== null || styles.includes('brother-promo-flex-display-variant');
+    alignment !== null || styles.includes('generic-promo-flex-display-variant');
 
   const bgColor = fields['Background Color']?.value;
   const textColor = fields['Text Color']?.value;
 
-  // Horizontal layout (when Image Alignment is explicitly 'left' or 'right')
   if (isHorizontal) {
     return (
       <section
-        className={`component feature-promo brother-promo py-8 px-4 ${styles}`.trim()}
+        className={`component generic-promo py-8 px-4 ${styles}`.trim()}
         id={id}
       >
         <div className="component-content max-w-6xl mx-auto">
           <div
-            className={`brother-promo-container rounded-[15px] overflow-hidden flex flex-col md:flex-row items-center gap-8 p-6 md:p-10 ${alignment === 'right' ? 'md:flex-row-reverse img-align-right' : 'img-align-left'
-              }`}
+            className={`generic-promo-container rounded-[15px] overflow-hidden flex flex-col md:flex-row items-center gap-8 p-6 md:p-10 ${
+              alignment === 'right' ? 'md:flex-row-reverse img-align-right' : 'img-align-left'
+            }`}
             style={{
               backgroundColor: bgColor || '#f6f6f6',
               ...(textColor ? { color: textColor } : {}),
             }}
           >
-            <div className="brother-promo-img w-full md:w-1/2 shrink-0">
+            <div className="generic-promo-img w-full md:w-1/2 shrink-0">
               <PromoMedia
-                desktopImage={desktopImage}
-                mobileImage={mobileImage}
+                image1={image1}
+                image2={image2}
                 isEditing={isEditing}
                 imageClassName="w-full h-auto rounded-xl object-cover"
               />
             </div>
 
-            <div className="brother-promo-text-container flex-1 flex flex-col gap-4 text-left">
+            <div className="generic-promo-text-container flex-1 flex flex-col gap-4 text-left">
               {fields.Icon?.value && (
                 <div className="field-promoicon text-2xl">
                   <i className={fields.Icon.value} aria-hidden="true" />
@@ -250,19 +237,10 @@ export const Default = (props: FeaturePromoProps): JSX.Element => {
 
               <div className="promo-buttons flex flex-wrap gap-3 mt-2">
                 <PromoCtaButton
-                  label={fields['CTA 1 Label']}
-                  url={cta1Url}
-                  bgColor={fields['CTA 1 Background Color']}
-                  textColor={fields['CTA 1 Text Color']}
-                  variant="primary"
-                  isEditing={isEditing}
-                />
-                <PromoCtaButton
-                  label={fields['CTA 2 Label']}
-                  url={fields['CTA 2 URL']}
-                  bgColor={fields['CTA 2 Background Color']}
-                  textColor={fields['CTA 2 Text Color']}
-                  variant="secondary"
+                  label={fields['CTA Label']}
+                  url={ctaUrl}
+                  bgColor={fields['CTA Background Color']}
+                  textColor={fields['CTA Text Color']}
                   isEditing={isEditing}
                 />
               </div>
@@ -273,29 +251,28 @@ export const Default = (props: FeaturePromoProps): JSX.Element => {
     );
   }
 
-  // Vertical card layout (matches CSR Activities / promo-2-block style)
   return (
     <section
-      className={`component feature-promo brother-promo promo-2-block h-full pb-6 md:pb-0 ${styles}`.trim()}
+      className={`component generic-promo promo-2-block h-full pb-6 md:pb-0 ${styles}`.trim()}
       id={id}
     >
       <div
-        className="component-content brother-promo-2-block h-full flex flex-col rounded-[15px] overflow-hidden shadow-sm border border-gray-100"
+        className="component-content generic-promo-card h-full flex flex-col rounded-[15px] overflow-hidden shadow-sm border border-gray-100"
         style={{
           backgroundColor: bgColor || '#ffffff',
           ...(textColor ? { color: textColor } : {}),
         }}
       >
-        <div className="brother-promo-img w-full overflow-hidden">
+        <div className="generic-promo-img w-full overflow-hidden">
           <PromoMedia
-            desktopImage={desktopImage}
-            mobileImage={mobileImage}
+            image1={image1}
+            image2={image2}
             isEditing={isEditing}
             imageClassName="w-full aspect-[3/2] object-cover"
           />
         </div>
 
-        <div className="brother-promo-text-container flex-1 flex flex-col items-center text-center px-6 pt-6 pb-7 gap-4">
+        <div className="generic-promo-text-container flex-1 flex flex-col items-center text-center px-6 pt-6 pb-7 gap-4">
           {fields.Icon?.value && (
             <div className="field-promoicon text-2xl">
               <i className={fields.Icon.value} aria-hidden="true" />
@@ -322,19 +299,10 @@ export const Default = (props: FeaturePromoProps): JSX.Element => {
 
           <div className="promo-buttons mt-auto pt-3 w-full flex flex-wrap items-center justify-center gap-3">
             <PromoCtaButton
-              label={fields['CTA 1 Label']}
-              url={cta1Url}
-              bgColor={fields['CTA 1 Background Color']}
-              textColor={fields['CTA 1 Text Color']}
-              variant="primary"
-              isEditing={isEditing}
-            />
-            <PromoCtaButton
-              label={fields['CTA 2 Label']}
-              url={fields['CTA 2 URL']}
-              bgColor={fields['CTA 2 Background Color']}
-              textColor={fields['CTA 2 Text Color']}
-              variant="secondary"
+              label={fields['CTA Label']}
+              url={ctaUrl}
+              bgColor={fields['CTA Background Color']}
+              textColor={fields['CTA Text Color']}
               isEditing={isEditing}
             />
           </div>

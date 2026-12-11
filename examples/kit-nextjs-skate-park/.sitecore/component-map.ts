@@ -55,12 +55,12 @@ import * as Menu from 'src/components/Menu/Menu';
 import * as LinkList from 'src/components/link-list/LinkList';
 import * as Image from 'src/components/image/Image';
 import * as HomePagePersonalizedForYou from 'src/components/HomePagePersonalizedForYou/HomePagePersonalizedForYou';
+import * as GenericPromo from 'src/components/GenericPromo/GenericPromo';
 import * as CustomSitecoreForm from 'src/components/forms/CustomSitecoreForm';
 import * as BasicForm from 'src/components/forms/BasicForm';
 import * as FooterNavigationColumn from 'src/components/Footer/FooterNavigationColumn';
 import * as Footer from 'src/components/Footer/Footer';
 import * as footerprops from 'src/components/Footer/footer.props';
-import * as FeaturePromo from 'src/components/FeaturePromo/FeaturePromo';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
@@ -130,12 +130,12 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['LinkList', { ...LinkList }],
   ['Image', { ...Image }],
   ['HomePagePersonalizedForYou', { ...HomePagePersonalizedForYou, componentType: 'client' }],
+  ['GenericPromo', { ...GenericPromo }],
   ['CustomSitecoreForm', { ...CustomSitecoreForm, componentType: 'client' }],
   ['BasicForm', { ...BasicForm, componentType: 'client' }],
   ['FooterNavigationColumn', { ...FooterNavigationColumn }],
   ['Footer', { ...Footer }],
   ['footer', { ...footerprops }],
-  ['FeaturePromo', { ...FeaturePromo }],
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
