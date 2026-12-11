@@ -1,7 +1,7 @@
 import React, { JSX } from 'react';
 import { ComponentProps } from 'lib/component-props';
 import componentMap from '.sitecore/component-map';
-import { AppPlaceholder } from "@sitecore-content-sdk/nextjs";
+import { AppPlaceholder, ComponentRendering } from "@sitecore-content-sdk/nextjs";
 
 /**
  * The number of columns that can be inserted into the column splitter component.
@@ -29,6 +29,35 @@ interface ColumnSplitterProps extends ComponentProps {
   params: ComponentProps["params"] & ColumnWidths & ColumnStyles;
 }
 
+/**
+ * Resolves the enabled column numbers from `EnabledPlaceholders`, falling back to
+ * any non-empty `column-<n>-*` placeholders present on `rendering.placeholders`
+ * when the parameter is missing or empty.
+ */
+const getEnabledColumnNumbers = (
+  enabledPlaceholders: string | undefined,
+  placeholders: ComponentRendering["placeholders"]
+): ColumnNumber[] => {
+  const explicitColumns = (enabledPlaceholders ?? "")
+    .split(",")
+    .map((value) => Number(value.trim()))
+    .filter((num): num is ColumnNumber => Number.isInteger(num) && num >= 1 && num <= 8);
+
+  if (explicitColumns.length > 0) {
+    return explicitColumns;
+  }
+
+  const inferredColumns = Object.entries(placeholders ?? {})
+    .filter(([, items]) => Array.isArray(items) && items.length > 0)
+    .map(([key]) => {
+      const match = /^column-([1-8])-/.exec(key);
+      return match ? (Number(match[1]) as ColumnNumber) : null;
+    })
+    .filter((num): num is ColumnNumber => num !== null);
+
+  return Array.from(new Set(inferredColumns)).sort((a, b) => a - b);
+};
+
 export const Default = ({
   params,
   rendering,
@@ -36,12 +65,15 @@ export const Default = ({
 }: ColumnSplitterProps): JSX.Element => {
   const { EnabledPlaceholders, RenderingIdentifier: id, styles } = params;
 
-  const enabledColumns = EnabledPlaceholders?.split(",") ?? [];
+  const enabledColumns = getEnabledColumnNumbers(
+    EnabledPlaceholders,
+    rendering.placeholders
+  );
+  const containerClass = `row component column-splitter ${styles ?? ""}`.trimEnd();
 
   return (
-    <div className={`row component column-splitter ${styles}`} id={id}>
-      {enabledColumns.map((columnNum, index) => {
-        const num = Number(columnNum) as ColumnNumber;
+    <div className={containerClass} id={id}>
+      {enabledColumns.map((num, index) => {
         const columnWidth = params[`ColumnWidth${num}`] ?? "";
         const columnStyle = params[`Styles${num}`] ?? "";
         const columnClassNames = `${columnWidth} ${columnStyle}`.trim();
@@ -50,7 +82,7 @@ export const Default = ({
           <div key={index} className={columnClassNames}>
             <div className="row">
               <AppPlaceholder
-                name={`column-${columnNum}-{*}`}
+                name={`column-${num}-{*}`}
                 rendering={rendering}
                 page={page}
                 componentMap={componentMap}

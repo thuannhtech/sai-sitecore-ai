@@ -85,8 +85,49 @@ describe('ColumnSplitter Component should', () => {
 
   it('handle empty EnabledPlaceholders parameter', () => {
     render(<ColumnSplitter {...mockColumnSplitterPropsEmpty} />);
-    expect(getRowDivs()).toHaveLength(1);
-    expect(screen.getByTestId('placeholder-column--{*}')).toBeInTheDocument();
+    expect(getRowDivs()).toHaveLength(0);
+  });
+
+  it('infer enabled columns from rendering.placeholders when EnabledPlaceholders is missing', () => {
+    render(
+      <ColumnSplitter
+        {...{
+          ...mockColumnSplitterProps,
+          params: {
+            DynamicPlaceholderId: '1',
+            ColumnWidth1: 'col-6',
+            ColumnWidth2: 'col-6',
+          } as unknown as typeof mockColumnSplitterProps.params,
+          rendering: {
+            ...mockColumnSplitterProps.rendering,
+            placeholders: {
+              'column-2-1': [{ componentName: 'GenericPromo' }],
+              'column-3-1': [],
+              'column-1-1': [{ componentName: 'GenericPromo' }],
+            },
+          },
+        }}
+      />
+    );
+
+    const columnDivs = getColumnDivs();
+    expect(columnDivs).toHaveLength(2);
+    expect(columnDivs[0]).toHaveClass('col-6');
+    expect(columnDivs[1]).toHaveClass('col-6');
+    expect(screen.getByTestId('placeholder-column-1-{*}')).toBeInTheDocument();
+    expect(screen.getByTestId('placeholder-column-2-{*}')).toBeInTheDocument();
+  });
+
+  it('not add "undefined" class when styles param is missing', () => {
+    render(
+      <ColumnSplitter
+        {...{
+          ...mockColumnSplitterProps,
+          params: {} as typeof mockColumnSplitterProps.params,
+        }}
+      />
+    );
+    expect(getColumnSplitterDiv()?.className).toBe('row component column-splitter');
   });
 
   it('generate correct placeholder names with column numbers', () => {
