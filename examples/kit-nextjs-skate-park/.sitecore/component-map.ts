@@ -64,6 +64,7 @@ import * as FeaturePromo from 'src/components/FeaturePromo/FeaturePromo';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
+import * as Carousel from 'src/components/Carousel/Carousel';
 import * as BlogListingtypes from 'src/components/BlogListing/BlogListing.types';
 import * as BlogListing from 'src/components/BlogListing/BlogListing';
 import * as BlogDetailTracker from 'src/components/Blog/BlogDetailTracker';
@@ -138,6 +139,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
   ['ColumnSplitter', { ...ColumnSplitter }],
+  ['Carousel', { ...Carousel, componentType: 'client' }],
   ['BlogListing', { ...BlogListingtypes, ...BlogListing, componentType: 'client' }],
   ['BlogDetailTracker', { ...BlogDetailTracker, componentType: 'client' }],
   ['BlogDetail', { ...BlogDetailtypes, ...BlogDetail }],

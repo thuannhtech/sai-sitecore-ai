@@ -37,6 +37,7 @@ import * as Menu from 'src/components/Menu/Menu';
 import * as HomePagePersonalizedForYou from 'src/components/HomePagePersonalizedForYou/HomePagePersonalizedForYou';
 import * as CustomSitecoreForm from 'src/components/forms/CustomSitecoreForm';
 import * as BasicForm from 'src/components/forms/BasicForm';
+import * as Carousel from 'src/components/Carousel/Carousel';
 import * as BlogListing from 'src/components/BlogListing/BlogListing';
 import * as BlogDetailTracker from 'src/components/Blog/BlogDetailTracker';
 import * as BannerSlider from 'src/components/BannerSlider/BannerSlider';
@@ -82,6 +83,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HomePagePersonalizedForYou', { ...HomePagePersonalizedForYou }],
   ['CustomSitecoreForm', { ...CustomSitecoreForm }],
   ['BasicForm', { ...BasicForm }],
+  ['Carousel', { ...Carousel }],
   ['BlogListing', { ...BlogListing }],
   ['BlogDetailTracker', { ...BlogDetailTracker }],
   ['BannerSlider', { ...BannerSlider }],

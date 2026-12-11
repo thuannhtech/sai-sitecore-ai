@@ -14,6 +14,7 @@ import { useLocale } from 'next-intl';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import '../../assets/components/carousel.css';
 
 interface CarouselItemFields {
     Image?: { metadata?: unknown; value?: { src?: string; alt?: string; width?: number; height?: number } };
