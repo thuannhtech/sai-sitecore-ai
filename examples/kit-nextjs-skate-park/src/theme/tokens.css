@@ -1,0 +1,66 @@
+/*
+ * Multi-Site Design Tokens (CSS Variables)
+ * Default (:root) tokens apply when no siteName matches or no site theme is specified.
+ * Add new site overrides using [data-site-theme="<site-key>"] blocks.
+ */
+
+:root {
+  /* Colors */
+  --common-color-bg: #ffffff;
+  --common-color-surface: #f6f6f6;
+  --common-color-surface-alt: #ffffff;
+  --common-color-text: #212121;
+  --common-color-text-muted: #555555;
+  --common-color-title: #111827;
+  --common-color-primary: #1965e1;
+  --common-color-primary-hover: #0c279d;
+  --common-color-primary-fg: #ffffff;
+  --common-color-accent-text: #005fa9;
+  --common-color-border: #e5e7eb;
+  --common-color-overlay-bg: rgba(255, 255, 255, 0.9);
+
+  /* Typography */
+  --common-font-sans: var(--font-roboto, ui-sans-serif, system-ui, sans-serif);
+
+  /* Radii */
+  --common-radius-card: 15px;
+  --common-radius-card-sm: 8px;
+  --common-radius-button: 9999px;
+  --common-radius-action-btn: 15px;
+
+  /* Spacing */
+  --common-space-section-y: 2rem;
+  --common-space-card-pad: 1.5rem;
+}
+
+/* Brother Site Theme (migrated from FrontEnd/Global/sass/brother) */
+[data-site-theme='brother'] {
+  --common-color-bg: #ffffff;
+  --common-color-surface: #f6f6f6;
+  --common-color-surface-alt: #ffffff;
+  --common-color-text: #333434;
+  --common-color-text-muted: #555555;
+  --common-color-title: #212121;
+  --common-color-primary: #1965e1;
+  --common-color-primary-hover: #0c279d;
+  --common-color-primary-fg: #ffffff;
+  --common-color-accent-text: #005fa9;
+  --common-radius-card: 15px;
+  --common-radius-button: 9999px;
+}
+
+/* Skate Park Site Theme */
+[data-site-theme='skate-park'] {
+  --common-color-bg: #ffffff;
+  --common-color-surface: #f4f4f5;
+  --common-color-surface-alt: #ffffff;
+  --common-color-text: #18181b;
+  --common-color-text-muted: #52525b;
+  --common-color-title: #09090b;
+  --common-color-primary: #18181b;
+  --common-color-primary-hover: #3f3f46;
+  --common-color-primary-fg: #ffffff;
+  --common-color-accent-text: #18181b;
+  --common-radius-card: 12px;
+  --common-radius-button: 8px;
+}

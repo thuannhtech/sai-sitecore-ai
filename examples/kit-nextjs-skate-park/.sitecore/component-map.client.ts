@@ -37,6 +37,9 @@ import * as Menu from 'src/components/Menu/Menu';
 import * as HomePagePersonalizedForYou from 'src/components/HomePagePersonalizedForYou/HomePagePersonalizedForYou';
 import * as CustomSitecoreForm from 'src/components/forms/CustomSitecoreForm';
 import * as BasicForm from 'src/components/forms/BasicForm';
+import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
+import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
+import * as CommonAccordion from 'src/components/common/CommonAccordion/CommonAccordion';
 import * as Carousel from 'src/components/Carousel/Carousel';
 import * as BlogListing from 'src/components/BlogListing/BlogListing';
 import * as BlogDetailTracker from 'src/components/Blog/BlogDetailTracker';
@@ -83,6 +86,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HomePagePersonalizedForYou', { ...HomePagePersonalizedForYou }],
   ['CustomSitecoreForm', { ...CustomSitecoreForm }],
   ['BasicForm', { ...BasicForm }],
+  ['CommonBannerCarousel', { ...CommonBannerCarousel }],
+  ['CommonBanner', { ...CommonBanner }],
+  ['CommonAccordion', { ...CommonAccordion }],
   ['Carousel', { ...Carousel }],
   ['BlogListing', { ...BlogListing }],
   ['BlogDetailTracker', { ...BlogDetailTracker }],

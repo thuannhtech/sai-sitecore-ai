@@ -1,0 +1,49 @@
+{
+  "$schema": "../../.sitecore/schemas/ModuleFile.schema.json",
+  "namespace": "Feature.CommonComponents",
+  "items": {
+    "path": "common-components",
+    "includes": [
+      {
+        "name": "common.templates",
+        "path": "/sitecore/templates/Feature/Common",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.renderings",
+        "path": "/sitecore/layout/Renderings/Project/Common",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonPromo",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.banner",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonBanner",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.backgroundpromo",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonBackgroundPromo",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.accordion",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonAccordion",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.icons",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonIcons",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.bannercarousel",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonBannerCarousel",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      }
+    ]
+  }
+}

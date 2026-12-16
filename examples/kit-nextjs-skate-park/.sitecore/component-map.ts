@@ -63,6 +63,12 @@ import * as Footer from 'src/components/Footer/Footer';
 import * as footerprops from 'src/components/Footer/footer.props';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
+import * as CommonPromo from 'src/components/common/CommonPromo/CommonPromo';
+import * as CommonIcons from 'src/components/common/CommonIcons/CommonIcons';
+import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
+import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
+import * as CommonBackgroundPromo from 'src/components/common/CommonBackgroundPromo/CommonBackgroundPromo';
+import * as CommonAccordion from 'src/components/common/CommonAccordion/CommonAccordion';
 import * as ColumnSplitter from 'src/components/column-splitter/ColumnSplitter';
 import * as Carousel from 'src/components/Carousel/Carousel';
 import * as BlogListingtypes from 'src/components/BlogListing/BlogListing.types';
@@ -138,6 +144,12 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['footer', { ...footerprops }],
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
+  ['CommonPromo', { ...CommonPromo }],
+  ['CommonIcons', { ...CommonIcons }],
+  ['CommonBannerCarousel', { ...CommonBannerCarousel, componentType: 'client' }],
+  ['CommonBanner', { ...CommonBanner, componentType: 'client' }],
+  ['CommonBackgroundPromo', { ...CommonBackgroundPromo }],
+  ['CommonAccordion', { ...CommonAccordion, componentType: 'client' }],
   ['ColumnSplitter', { ...ColumnSplitter }],
   ['Carousel', { ...Carousel, componentType: 'client' }],
   ['BlogListing', { ...BlogListingtypes, ...BlogListing, componentType: 'client' }],
