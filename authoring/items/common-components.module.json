@@ -43,6 +43,16 @@
         "name": "common.variants.bannercarousel",
         "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonBannerCarousel",
         "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.browsercategory",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonBrowserCategory",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.branches",
+        "path": "/sitecore/templates/Branches/Project/Common",
+        "allowedPushOperations": "CreateUpdateAndDelete"
       }
     ]
   }

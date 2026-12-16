@@ -7,9 +7,45 @@ SharedFields:
 - ID: "037fe404-dd19-4bf7-8e30-4dadf68b27b0"
   Hint: componentName
   Value: CommonBannerCarousel
+- ID: "17bb046a-a32a-41b3-8315-81217947611b"
+  Hint: ComponentQuery
+  Value: |
+    query CommonBannerCarousel($datasource: String!, $language: String!) {
+      datasource: item(path: $datasource, language: $language) {
+        htmlId: field(name: "HTMLID") {
+          jsonValue
+        }
+        children {
+          results {
+            id
+            slideDesktopImage: field(name: "SlideDesktopImage") {
+              jsonValue
+            }
+            slideMobileImage: field(name: "SlideMobileImage") {
+              jsonValue
+            }
+            slideTitle: field(name: "SlideTitle") {
+              jsonValue
+            }
+            slideDescription: field(name: "SlideDescription") {
+              jsonValue
+            }
+            ctaUrl: field(name: "CTAURL") {
+              jsonValue
+            }
+            ctaBackgroundColor: field(name: "CTABackgroundColor") {
+              jsonValue
+            }
+            ctaTextColor: field(name: "CTATextColor") {
+              jsonValue
+            }
+          }
+        }
+      }
+    }
 - ID: "1a7c85e5-dc0b-490d-9187-bb1dbcb4c72f"
   Hint: Datasource Template
-  Value: /sitecore/templates/Feature/Common/CommonBannerCarousel
+  Value: /sitecore/templates/Branches/Project/Common/CommonBannerCarousel
 - ID: "a77e8568-1ab3-44f1-a664-b7c37ec7810d"
   Hint: Parameters Template
   Value: "{A1B2C3D4-1006-4000-8000-000000000004}"
@@ -26,10 +62,10 @@ Languages:
     Fields:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: 20261216T031500Z
+      Value: 20261216T042200Z
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "d6194565-af7f-4ed9-a306-9840a108c5d6"
+      Value: "7f4c6560-5878-47d5-a94c-1cc3a432c190"
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261216T031500Z
+      Value: 20261216T042200Z

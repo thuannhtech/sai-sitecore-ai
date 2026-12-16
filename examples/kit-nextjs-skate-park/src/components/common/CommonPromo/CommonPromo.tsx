@@ -11,6 +11,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import { getImageDimensions } from '../../../theme/image-utils';
 
 interface DroplinkItem {
   id?: string;
@@ -187,12 +188,20 @@ const PromoMedia = ({
     <>
       {showDesktop && desktopImage && (
         <div className={showMobile ? 'hidden sm:block w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={desktopImage} className={imageClassName} />
+          <ContentSdkImage
+            field={desktopImage}
+            className={imageClassName}
+            {...getImageDimensions(desktopImage)}
+          />
         </div>
       )}
       {showMobile && mobileImage && (
         <div className={showDesktop ? 'block sm:hidden w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={mobileImage} className={imageClassName} />
+          <ContentSdkImage
+            field={mobileImage}
+            className={imageClassName}
+            {...getImageDimensions(mobileImage, 640, 640)}
+          />
         </div>
       )}
     </>
@@ -712,6 +721,581 @@ export const ActionBlock = (props: CommonPromoProps): JSX.Element => {
   );
 };
 
+/**
+ * Common Variant: 2 Blocks with Button (Scriban: Promo - 2 Blocks with Button)
+ */
+export const TwoBlockWithButton = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--2-block-btn py-6 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="max-w-7xl mx-auto px-4">
+        <div
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center rounded-[var(--common-radius-card)] overflow-hidden p-4 md:p-6 bg-[var(--common-color-surface)]"
+          style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+        >
+          <div className="w-full overflow-hidden rounded-[var(--common-radius-card-sm)]">
+            <PromoMedia
+              desktopImage={data.desktopImage}
+              mobileImage={data.mobileImage}
+              isEditing={isEditing}
+              imageClassName="w-full h-auto object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-3">
+            <PromoTextContent
+              data={data}
+              isEditing={isEditing}
+              titleClassName="text-2xl md:text-3xl font-bold text-[var(--common-color-title)]"
+            />
+          </div>
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: 4 Blocks With Links (Scriban: Promo - 4 Blocks - With Links)
+ */
+export const FourBlockWithLinks = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const primaryLink = data.ctas[0]?.url;
+  const hasLink = Boolean(primaryLink?.value?.href);
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--4-block-links h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col h-full rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface)] border border-[var(--common-color-border)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        {hasLink && primaryLink ? (
+          <ContentSdkLink field={primaryLink} className="block w-full overflow-hidden">
+            <PromoMedia
+              desktopImage={data.desktopImage}
+              mobileImage={data.mobileImage}
+              isEditing={isEditing}
+              imageClassName="w-full h-auto object-cover"
+            />
+          </ContentSdkLink>
+        ) : (
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-cover"
+          />
+        )}
+        <div className="p-5 flex flex-col gap-2 flex-1">
+          {hasLink && primaryLink && (data.title?.value || isEditing) ? (
+            <ContentSdkLink field={primaryLink} className="no-underline hover:underline">
+              <ContentSdkText
+                field={data.title}
+                tag={data.titleTag}
+                className="text-lg font-bold text-[var(--common-color-title)]"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            </ContentSdkLink>
+          ) : (
+            (data.title?.value || isEditing) && (
+              <ContentSdkText
+                field={data.title}
+                tag={data.titleTag}
+                className="text-lg font-bold text-[var(--common-color-title)]"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={data.description}
+              className="text-sm leading-6 text-[var(--common-color-text-muted)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+          {(fields.Body?.value || isEditing) && fields.Body && (
+            <ContentSdkRichText
+              field={fields.Body}
+              className="text-sm leading-6 text-[var(--common-color-text-muted)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: 1 Block Top Title (Scriban: Promo - 1 Block Top Title)
+ */
+export const TopTitle = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const primaryCta = data.ctas[0];
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--top-title ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="relative overflow-hidden rounded-[var(--common-radius-card)]">
+        <PromoMedia
+          desktopImage={data.desktopImage}
+          mobileImage={data.mobileImage}
+          isEditing={isEditing}
+          imageClassName="w-full h-auto object-cover"
+        />
+        <div className="p-5 sm:p-6 bg-[var(--common-color-surface)] flex items-center justify-between gap-4">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText
+              field={data.title}
+              tag={data.titleTag}
+              className="text-xl md:text-2xl font-bold text-[var(--common-color-title)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+          {primaryCta?.url && (primaryCta.url.value?.href || isEditing) && (
+            <ContentSdkLink
+              field={primaryCta.url}
+              className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] hover:bg-[var(--common-color-primary-hover)] transition-colors no-underline font-bold"
+              style={{
+                ...(primaryCta.bgColor ? { backgroundColor: primaryCta.bgColor } : {}),
+                ...(primaryCta.textColor ? { color: primaryCta.textColor } : {}),
+              }}
+            >
+              →
+            </ContentSdkLink>
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Text on top, Image at bottom (Scriban: Promo - 1 Block Image in Bottom, Promo - Supply Main Page)
+ */
+export const ImageInBottom = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--image-bottom py-6 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="max-w-7xl mx-auto px-4 flex flex-col gap-6 rounded-[var(--common-radius-card)] p-6 bg-[var(--common-color-surface)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="flex flex-col gap-3">
+          <PromoTextContent
+            data={data}
+            isEditing={isEditing}
+            titleClassName="text-2xl md:text-3xl font-bold text-[var(--common-color-title)]"
+          />
+          {(fields.Body?.value || isEditing) && fields.Body && (
+            <ContentSdkRichText
+              field={fields.Body}
+              className="text-sm leading-6 text-[var(--common-color-text-muted)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+        </div>
+        <div className="w-full overflow-hidden rounded-[var(--common-radius-card-sm)]">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-cover"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Step With Title (Scriban: Promo - Step With Title)
+ */
+export const StepWithTitle = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--step py-6 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="max-w-4xl mx-auto px-4 flex flex-col gap-4 p-6 rounded-[var(--common-radius-card)] bg-[var(--common-color-surface)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText
+            field={data.title}
+            tag={data.titleTag}
+            className="text-xl md:text-2xl font-bold text-[var(--common-color-title)]"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+        <div className="w-full overflow-hidden rounded-[var(--common-radius-card-sm)]">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-cover"
+          />
+        </div>
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText
+            field={data.description}
+            className="text-base leading-6 text-[var(--common-color-text)]"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+        {(fields.Body?.value || isEditing) && fields.Body && (
+          <ContentSdkRichText
+            field={fields.Body}
+            className="text-sm leading-6 text-[var(--common-color-text-muted)]"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+        <PromoCtaButtons ctas={data.ctas} isEditing={isEditing} />
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Supply & Support / Tapes & Labels / Genuine Supplies
+ */
+export const SupplyAndSupport = (props: CommonPromoProps): JSX.Element => (
+  <ImageInBottom {...props} />
+);
+
+export const TapesAndLabels = (props: CommonPromoProps): JSX.Element => (
+  <ImageInBottom {...props} />
+);
+
+export const GenuineSupplies = (props: CommonPromoProps): JSX.Element => (
+  <ImageInBottom {...props} />
+);
+
+export const SupplyMainPage = (props: CommonPromoProps): JSX.Element => (
+  <ImageInBottom {...props} />
+);
+
+/**
+ * Common Variant: No Action Block (Scriban: Promo - No Action Block)
+ */
+export const NoActionBlock = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--no-action py-4 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="max-w-7xl mx-auto px-4">
+        <div
+          className="rounded-[var(--common-radius-card)] bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] p-6 md:p-10"
+          style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+        >
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText
+              field={data.title}
+              tag={data.titleTag}
+              className="text-2xl md:text-3xl font-bold text-[var(--common-color-primary-fg)] mb-2 block"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={data.description}
+              className="text-base leading-6 text-[var(--common-color-primary-fg)]/90"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Media Contact (Scriban: Promo - Media Contact)
+ */
+export const MediaContact = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--media-contact py-6 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="max-w-4xl mx-auto px-4 p-6 rounded-[var(--common-radius-card-sm)] bg-[var(--common-color-surface)] border border-[var(--common-color-border)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText
+            field={data.title}
+            tag={data.titleTag}
+            className="text-xl md:text-2xl font-bold text-[var(--common-color-title)] mb-3 block"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText
+            field={data.description}
+            className="text-base leading-6 text-[var(--common-color-text)]"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+const ContactOrPromoHorizontal = ({
+  props,
+  imagePosition,
+}: {
+  props: CommonPromoProps;
+  imagePosition: 'left' | 'right';
+}): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--contact-us py-6 ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="max-w-7xl mx-auto px-4">
+        <div
+          className={`flex flex-col ${
+            imagePosition === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'
+          } items-center gap-6 md:gap-10 p-6 rounded-[var(--common-radius-card)] bg-[var(--common-color-surface)]`}
+          style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+        >
+          <div className="w-full md:w-5/12 overflow-hidden rounded-[var(--common-radius-card-sm)]">
+            <PromoMedia
+              desktopImage={data.desktopImage}
+              mobileImage={data.mobileImage}
+              isEditing={isEditing}
+              imageClassName="w-full h-auto object-cover"
+            />
+          </div>
+          <div className="w-full md:w-7/12 flex flex-col gap-3">
+            <PromoTextContent
+              data={data}
+              isEditing={isEditing}
+              titleClassName="text-2xl md:text-3xl font-bold text-[var(--common-color-title)]"
+            />
+          </div>
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const ContactUsLeftImage = (props: CommonPromoProps): JSX.Element => (
+  <ContactOrPromoHorizontal props={props} imagePosition="left" />
+);
+
+export const ContactUsRightImage = (props: CommonPromoProps): JSX.Element => (
+  <ContactOrPromoHorizontal props={props} imagePosition="right" />
+);
+
+export const PromotionsLeftImage = (props: CommonPromoProps): JSX.Element => (
+  <ContactOrPromoHorizontal props={props} imagePosition="left" />
+);
+
+/**
+ * Common Variant: Homepage Business Solution (Scriban: Promo - Homepage business solution)
+ */
+export const HomepageBusinessSolution = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const primaryLink = data.ctas[0]?.url;
+  const hasLink = Boolean(primaryLink?.value?.href);
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--homepage-solution h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col h-full rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="w-full overflow-hidden">
+          {hasLink && primaryLink ? (
+            <ContentSdkLink field={primaryLink} className="block">
+              <PromoMedia
+                desktopImage={data.desktopImage}
+                mobileImage={data.mobileImage}
+                isEditing={isEditing}
+                imageClassName="w-full h-auto object-cover"
+              />
+            </ContentSdkLink>
+          ) : (
+            <PromoMedia
+              desktopImage={data.desktopImage}
+              mobileImage={data.mobileImage}
+              isEditing={isEditing}
+              imageClassName="w-full h-auto object-cover"
+            />
+          )}
+        </div>
+        <div className="p-6 flex flex-col gap-3 flex-1">
+          <PromoTextContent
+            data={data}
+            isEditing={isEditing}
+            titleClassName="text-xl md:text-2xl font-bold text-[var(--common-color-title)]"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Homepage Bottom Title (Scriban: Promo - Homepage with bottom title)
+ */
+export const HomepageBottomTitle = (props: CommonPromoProps): JSX.Element => (
+  <BottomTitle {...props} />
+);
+
+/**
+ * Common Variant: Industry Promo (Scriban: Industry Promo - Industry Page)
+ */
+export const IndustryPromo = (props: CommonPromoProps): JSX.Element => (
+  <FourBlockWithLinks {...props} />
+);
+
+/**
+ * Common Variant: 1 Block Bottom Title Image Only (Promo - 1 Block Bottom Title Image Only)
+ */
+export const BottomTitleImageOnly = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const primaryLink = data.ctas[0]?.url;
+  const hasLink = Boolean(primaryLink?.value?.href);
+
+  const media = (
+    <PromoMedia
+      desktopImage={data.desktopImage}
+      mobileImage={data.mobileImage}
+      isEditing={isEditing}
+      imageClassName="w-full h-auto object-cover"
+    />
+  );
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--bottom-title-image-only h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col h-full rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="w-full overflow-hidden">
+          {hasLink && primaryLink ? (
+            <ContentSdkLink field={primaryLink} className="block">
+              {media}
+            </ContentSdkLink>
+          ) : (
+            media
+          )}
+        </div>
+        {(data.title?.value || isEditing) && (
+          <div className="p-4 text-center">
+            {hasLink && primaryLink ? (
+              <ContentSdkLink field={primaryLink} className="no-underline hover:underline">
+                <ContentSdkText
+                  field={data.title}
+                  tag={data.titleTag}
+                  className="text-lg md:text-xl font-bold text-[var(--common-color-title)]"
+                  style={data.textColor ? { color: data.textColor } : undefined}
+                />
+              </ContentSdkLink>
+            ) : (
+              <ContentSdkText
+                field={data.title}
+                tag={data.titleTag}
+                className="text-lg md:text-xl font-bold text-[var(--common-color-title)]"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * Common Variant: Home Page Categories (Promo - Home page categories)
+ */
+export const HomePageCategories = (props: CommonPromoProps): JSX.Element => (
+  <BottomTitleImageOnly {...props} />
+);
+
 export const Default = (props: CommonPromoProps): JSX.Element => {
   const { fields, params, page } = props;
   const isEditing = page?.mode?.isEditing ?? false;
@@ -724,7 +1308,14 @@ export const Default = (props: CommonPromoProps): JSX.Element => {
   if (sxaStyles.includes('promo-4-blocks-variant')) return <FourBlock {...props} />;
   if (sxaStyles.includes('promo-brother-big-center-image')) return <BigCenterImage {...props} />;
   if (sxaStyles.includes('promo-brother-action-block')) return <ActionBlock {...props} />;
+  if (sxaStyles.includes('promo-no-action-block')) return <NoActionBlock {...props} />;
   if (sxaStyles.includes('promo-brother-multipe-cta')) return <MultipleCTAs {...props} />;
+  if (sxaStyles.includes('cxa-contact-us-promo-component')) return <ContactUsLeftImage {...props} />;
+  if (sxaStyles.includes('cxa-promotions-promo-component')) return <PromotionsLeftImage {...props} />;
+  if (sxaStyles.includes('brother-promo-homepage-business-solution')) {
+    return <HomepageBusinessSolution {...props} />;
+  }
+  if (sxaStyles.includes('promo-homepage-bottom-button')) return <HomepageBottomTitle {...props} />;
 
   return <LeftOrRightImage {...props} />;
 };

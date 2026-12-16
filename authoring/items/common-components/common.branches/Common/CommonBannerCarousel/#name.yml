@@ -1,0 +1,19 @@
+---
+ID: "a1b2c3d4-4006-4000-8000-000000000002"
+Parent: "a1b2c3d4-4006-4000-8000-000000000001"
+Template: "a1b2c3d4-1006-4000-8000-000000000002"
+Path: "/sitecore/templates/Branches/Project/Common/CommonBannerCarousel/$name"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261216T042200Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "eb279225-4bed-4748-96da-a07945b84321"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261216T042200Z

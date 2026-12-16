@@ -13,6 +13,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import { getImageDimensions } from '../../../theme/image-utils';
 
 interface DroplinkItem {
   id?: string;
@@ -141,12 +142,12 @@ const normalizeFields = (
     },
     ...(cta2Url?.value?.href
       ? [
-          {
-            url: cta2Url,
-            bgColor: fields.CTA2BackgroundColor?.value || fields['CTA 2 Background Color']?.value,
-            textColor: fields.CTA2TextColor?.value || fields['CTA 2 Text Color']?.value,
-          },
-        ]
+        {
+          url: cta2Url,
+          bgColor: fields.CTA2BackgroundColor?.value || fields['CTA 2 Background Color']?.value,
+          textColor: fields.CTA2TextColor?.value || fields['CTA 2 Text Color']?.value,
+        },
+      ]
       : []),
   ];
 
@@ -191,12 +192,20 @@ const BannerMedia = ({
     <>
       {showDesktop && desktopImage && (
         <div className={showMobile ? 'hidden sm:block w-full' : 'block w-full'}>
-          <ContentSdkImage field={desktopImage} className={imageClassName} />
+          <ContentSdkImage
+            field={desktopImage}
+            className={imageClassName}
+            {...getImageDimensions(desktopImage, 1920, 500)}
+          />
         </div>
       )}
       {showMobile && mobileImage && (
         <div className={showDesktop ? 'block sm:hidden w-full' : 'block w-full'}>
-          <ContentSdkImage field={mobileImage} className={imageClassName} />
+          <ContentSdkImage
+            field={mobileImage}
+            className={imageClassName}
+            {...getImageDimensions(mobileImage, 640, 640)}
+          />
         </div>
       )}
     </>
@@ -494,7 +503,11 @@ export const WithIcon = (props: CommonBannerProps): JSX.Element => {
           >
             {(hasMediaSrc(data.icon) || isEditing) && data.icon && (
               <div className="mb-3">
-                <ContentSdkImage field={data.icon} className="h-10 w-auto object-contain" />
+                <ContentSdkImage
+                  field={data.icon}
+                  className="h-10 w-auto object-contain"
+                  {...getImageDimensions(data.icon, 64, 64)}
+                />
               </div>
             )}
             {(data.title?.value || isEditing) && (

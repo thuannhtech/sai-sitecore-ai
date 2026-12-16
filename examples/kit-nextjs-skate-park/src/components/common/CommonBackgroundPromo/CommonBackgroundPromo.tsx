@@ -11,6 +11,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import { getImageDimensions } from '../../../theme/image-utils';
 
 interface DroplinkItem {
   id?: string;
@@ -122,12 +123,12 @@ const normalizeFields = (fields: CommonBackgroundPromoFields): NormalizedData =>
     },
     ...(cta2Url?.value?.href
       ? [
-          {
-            url: cta2Url,
-            bgColor: fields['CTA 2 Background Color']?.value || fields.CTA2BackgroundColor?.value,
-            textColor: fields['CTA 2 Text Color']?.value || fields.CTA2TextColor?.value,
-          },
-        ]
+        {
+          url: cta2Url,
+          bgColor: fields['CTA 2 Background Color']?.value || fields.CTA2BackgroundColor?.value,
+          textColor: fields['CTA 2 Text Color']?.value || fields.CTA2TextColor?.value,
+        },
+      ]
       : []),
   ];
 
@@ -164,12 +165,20 @@ const BackgroundMedia = ({
     <>
       {showDesktop && desktopImage && (
         <div className={showMobile ? 'hidden sm:block w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={desktopImage} className={imageClassName} />
+          <ContentSdkImage
+            field={desktopImage}
+            className={imageClassName}
+            {...getImageDimensions(desktopImage, 1920, 600)}
+          />
         </div>
       )}
       {showMobile && mobileImage && (
         <div className={showDesktop ? 'block sm:hidden w-full h-full' : 'block w-full h-full'}>
-          <ContentSdkImage field={mobileImage} className={imageClassName} />
+          <ContentSdkImage
+            field={mobileImage}
+            className={imageClassName}
+            {...getImageDimensions(mobileImage, 640, 640)}
+          />
         </div>
       )}
     </>

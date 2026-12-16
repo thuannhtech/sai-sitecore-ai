@@ -9,6 +9,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import { getImageDimensions } from '../../../theme/image-utils';
 
 export interface CommonIconItem {
   id?: string;
@@ -82,6 +83,7 @@ const IconCard = ({
           <ContentSdkImage
             field={iconField}
             className={compact ? 'h-12 w-12 object-contain' : 'h-16 w-16 object-contain'}
+            {...getImageDimensions(iconField, 96, 96)}
           />
         </div>
       )}

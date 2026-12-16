@@ -13,6 +13,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import { getImageDimensions } from '../../../theme/image-utils';
 
 export interface BannerSlideItem {
   id?: string;
@@ -27,10 +28,33 @@ export interface BannerSlideItem {
   };
 }
 
+export interface GraphQlJsonField<T> {
+  jsonValue?: T;
+}
+
+export interface GraphQlBannerSlide {
+  id?: string;
+  slideDesktopImage?: GraphQlJsonField<ImageField>;
+  slideMobileImage?: GraphQlJsonField<ImageField>;
+  slideTitle?: GraphQlJsonField<Field<string>>;
+  slideDescription?: GraphQlJsonField<RichTextField>;
+  ctaUrl?: GraphQlJsonField<LinkField>;
+  ctaBackgroundColor?: GraphQlJsonField<Field<string>>;
+  ctaTextColor?: GraphQlJsonField<Field<string>>;
+}
+
 export interface CommonBannerCarouselFields {
   Slides?: BannerSlideItem[];
   children?: BannerSlideItem[];
   HTMLID?: Field<string>;
+  data?: {
+    datasource?: {
+      htmlId?: GraphQlJsonField<Field<string>>;
+      children?: {
+        results?: GraphQlBannerSlide[];
+      };
+    };
+  };
   [key: string]: unknown;
 }
 
@@ -40,6 +64,23 @@ export type CommonBannerCarouselProps = ComponentProps & {
 
 const resolveSlides = (fields?: CommonBannerCarouselFields): BannerSlideItem[] => {
   if (!fields) return [];
+
+  const gqlResults = fields.data?.datasource?.children?.results;
+  if (Array.isArray(gqlResults) && gqlResults.length > 0) {
+    return gqlResults.map((item) => ({
+      id: item.id,
+      fields: {
+        SlideDesktopImage: item.slideDesktopImage?.jsonValue,
+        SlideMobileImage: item.slideMobileImage?.jsonValue,
+        SlideTitle: item.slideTitle?.jsonValue,
+        SlideDescription: item.slideDescription?.jsonValue,
+        CTAURL: item.ctaUrl?.jsonValue,
+        CTABackgroundColor: item.ctaBackgroundColor?.jsonValue,
+        CTATextColor: item.ctaTextColor?.jsonValue,
+      },
+    }));
+  }
+
   if (Array.isArray(fields.Slides) && fields.Slides.length > 0) return fields.Slides;
   if (Array.isArray(fields.children) && fields.children.length > 0) return fields.children;
   return [];
@@ -90,12 +131,20 @@ const SlideContent = ({
     <div className="relative w-full">
       {hasDesktop && desktopImg && (
         <div className={hasMobile ? 'hidden sm:block w-full' : 'block w-full'}>
-          <ContentSdkImage field={desktopImg} className="w-full h-auto object-cover" />
+          <ContentSdkImage
+            field={desktopImg}
+            className="w-full h-auto object-cover"
+            {...getImageDimensions(desktopImg, 1920, 500)}
+          />
         </div>
       )}
       {hasMobile && mobileImg && (
         <div className={hasDesktop ? 'block sm:hidden w-full' : 'block w-full'}>
-          <ContentSdkImage field={mobileImg} className="w-full h-auto object-cover" />
+          <ContentSdkImage
+            field={mobileImg}
+            className="w-full h-auto object-cover"
+            {...getImageDimensions(mobileImg, 640, 640)}
+          />
         </div>
       )}
 
@@ -174,11 +223,38 @@ const CarouselView = ({
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % slides.length);
 
+  const htmlId =
+    fields.data?.datasource?.htmlId?.jsonValue?.value ||
+    fields.HTMLID?.value ||
+    params?.RenderingIdentifier;
+
+  if (isEditing) {
+    return (
+      <SiteThemeWrapper
+        siteName={page?.siteName}
+        className={`common-banner-carousel common-banner-carousel--editing relative w-full mb-6 space-y-6 ${params?.styles || ''}`}
+        id={htmlId}
+      >
+        {slides.map((slide, idx) => (
+          <div
+            key={slide.id || idx}
+            className="border border-dashed border-[var(--common-color-border)] rounded-[var(--common-radius-card-sm)] overflow-hidden"
+          >
+            <div className="px-4 py-1.5 text-xs font-semibold bg-[var(--common-color-surface)] text-[var(--common-color-text-muted)] border-b border-[var(--common-color-border)]">
+              Slide {idx + 1}
+            </div>
+            <SlideContent slide={slide} isEditing />
+          </div>
+        ))}
+      </SiteThemeWrapper>
+    );
+  }
+
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
       className={`common-banner-carousel relative w-full overflow-hidden mb-6 ${params?.styles || ''}`}
-      id={fields.HTMLID?.value || params?.RenderingIdentifier}
+      id={htmlId}
     >
       <div className="relative w-full">
         <SlideContent slide={currentSlide} isEditing={isEditing} />
@@ -214,11 +290,10 @@ const CarouselView = ({
                 type="button"
                 aria-label={`Go to slide ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 rounded-full transition-all border-0 cursor-pointer ${
-                  idx === safeIndex
+                className={`h-2.5 rounded-full transition-all border-0 cursor-pointer ${idx === safeIndex
                     ? 'w-6 bg-[var(--common-color-primary)]'
                     : 'w-2.5 bg-[var(--common-color-border)]'
-                }`}
+                  }`}
               />
             ))}
           </div>
