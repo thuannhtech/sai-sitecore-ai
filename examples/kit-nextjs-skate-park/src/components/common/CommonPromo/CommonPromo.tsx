@@ -1007,9 +1007,81 @@ export const TapesAndLabels = (props: CommonPromoProps): JSX.Element => (
   <ImageInBottom {...props} />
 );
 
-export const GenuineSupplies = (props: CommonPromoProps): JSX.Element => (
-  <ImageInBottom {...props} />
-);
+export const GenuineSupplies = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--genuine-supplies h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col justify-between h-full min-h-[400px] md:min-h-[536px] rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface-alt)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="px-4 pt-8 sm:px-10 sm:pt-10">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-5 text-center sm:text-left">
+            {(data.title?.value || isEditing) && (
+              <ContentSdkText
+                field={data.title}
+                tag={data.titleTag}
+                className="text-[28px] leading-[36px] sm:text-[32px] sm:leading-[42px] font-bold text-[var(--common-color-title)] block"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )}
+
+            {(data.description?.value || isEditing) && (
+              <ContentSdkRichText
+                field={data.description}
+                className="block sm:hidden text-base leading-[1.375] text-[var(--common-color-text)]"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )}
+
+            {showCta1 && cta1?.url && (
+              <div className="shrink-0 flex justify-center sm:justify-end">
+                <ContentSdkLink
+                  field={cta1.url}
+                  className="inline-flex items-center justify-center font-bold whitespace-nowrap rounded-[var(--common-radius-button)] px-7 py-2.5 min-w-[160px] text-sm md:text-base bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] hover:bg-[var(--common-color-primary-hover)] transition-colors no-underline"
+                  style={{
+                    ...(cta1.bgColor ? { backgroundColor: cta1.bgColor } : {}),
+                    ...(cta1.textColor
+                      ? { color: cta1.textColor, border: `1px solid ${cta1.textColor}` }
+                      : {}),
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={data.description}
+              className="hidden sm:block mt-3 text-base leading-6 text-[var(--common-color-text)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+        </div>
+
+        <div className="w-full mt-4">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-contain object-bottom block mx-auto"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
 
 export const SupplyMainPage = (props: CommonPromoProps): JSX.Element => (
   <ImageInBottom {...props} />
@@ -1100,42 +1172,58 @@ export const MediaContact = (props: CommonPromoProps): JSX.Element => {
 const ContactOrPromoHorizontal = ({
   props,
   imagePosition,
+  variant = 'contact-us',
 }: {
   props: CommonPromoProps;
   imagePosition: 'left' | 'right';
+  variant?: 'contact-us' | 'promotions';
 }): JSX.Element => {
   const { fields, params, page } = props;
   const isEditing = page?.mode?.isEditing ?? false;
   if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
 
   const data = normalizeFields(fields, 'h3');
+  const isPromotions = variant === 'promotions';
 
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
-      className={`common-promo common-promo--contact-us py-6 ${params?.styles || ''}`.trim()}
+      className={`common-promo common-promo--${variant} py-6 ${params?.styles || ''}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div className="max-w-7xl mx-auto px-4">
         <div
           className={`flex flex-col ${
             imagePosition === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'
-          } items-center gap-6 md:gap-10 p-6 rounded-[var(--common-radius-card)] bg-[var(--common-color-surface)]`}
+          } items-stretch overflow-hidden ${
+            isPromotions
+              ? 'rounded-t-[12px] md:rounded-[12px] bg-[#F5F5F5]'
+              : 'rounded-[12px] bg-[var(--common-color-surface-alt)]'
+          }`}
           style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
         >
-          <div className="w-full md:w-5/12 overflow-hidden rounded-[var(--common-radius-card-sm)]">
+          <div className="w-full md:w-[30%] shrink-0">
             <PromoMedia
               desktopImage={data.desktopImage}
               mobileImage={data.mobileImage}
               isEditing={isEditing}
-              imageClassName="w-full h-auto object-cover"
+              imageClassName="w-full h-full object-cover block"
             />
           </div>
-          <div className="w-full md:w-7/12 flex flex-col gap-3">
+          <div
+            className={`w-full md:w-[70%] flex flex-col justify-center gap-3 ${
+              isPromotions ? 'px-4 py-6 md:px-10 md:py-[60px]' : 'px-4 py-6 md:p-8'
+            }`}
+          >
             <PromoTextContent
               data={data}
               isEditing={isEditing}
-              titleClassName="text-2xl md:text-3xl font-bold text-[var(--common-color-title)]"
+              titleClassName={
+                isPromotions
+                  ? 'text-[32px] leading-[40px] font-bold text-[var(--common-color-title)]'
+                  : 'text-[28px] leading-[36px] font-bold text-[var(--common-color-title)]'
+              }
+              descClassName="text-base leading-[22px] text-[var(--common-color-text)] mb-4"
             />
           </div>
         </div>
@@ -1145,15 +1233,15 @@ const ContactOrPromoHorizontal = ({
 };
 
 export const ContactUsLeftImage = (props: CommonPromoProps): JSX.Element => (
-  <ContactOrPromoHorizontal props={props} imagePosition="left" />
+  <ContactOrPromoHorizontal props={props} imagePosition="left" variant="contact-us" />
 );
 
 export const ContactUsRightImage = (props: CommonPromoProps): JSX.Element => (
-  <ContactOrPromoHorizontal props={props} imagePosition="right" />
+  <ContactOrPromoHorizontal props={props} imagePosition="right" variant="contact-us" />
 );
 
 export const PromotionsLeftImage = (props: CommonPromoProps): JSX.Element => (
-  <ContactOrPromoHorizontal props={props} imagePosition="left" />
+  <ContactOrPromoHorizontal props={props} imagePosition="left" variant="promotions" />
 );
 
 /**

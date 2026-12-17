@@ -74,32 +74,36 @@ const AccordionList = ({
   openIndices: Set<number>;
   onToggle: (index: number) => void;
 }): JSX.Element => (
-  <div className="divide-y divide-[var(--common-color-border)] border-y border-[var(--common-color-border)]">
+  <div className="space-y-6">
     {items.map((item, idx) => {
       const isOpen = openIndices.has(idx);
       const titleField = item.fields?.Title;
       const descField = item.fields?.Description;
 
       return (
-        <div key={item.id || idx} className="py-1">
+        <div key={item.id || idx} className="rounded-[12px]">
           <button
             type="button"
             aria-expanded={isOpen}
             onClick={() => onToggle(idx)}
-            className="w-full flex items-center justify-between gap-4 py-4 px-2 text-left font-semibold text-base md:text-lg text-[var(--common-color-title)] hover:text-[var(--common-color-primary)] transition-colors cursor-pointer bg-transparent border-0"
+            className={`w-full flex items-center justify-between gap-6 p-6 text-left font-bold text-[18px] leading-6 text-[var(--common-color-title)] rounded-[12px] transition-colors cursor-pointer border-0 ${
+              isOpen
+                ? 'bg-[#DDDDDD]'
+                : 'bg-[var(--common-color-surface-alt)] hover:bg-[var(--common-color-surface)]'
+            }`}
           >
             <ContentSdkText field={titleField} />
             <span
               aria-hidden="true"
               className={`shrink-0 text-xl leading-none transition-transform duration-200 ${
-                isOpen ? 'rotate-45' : ''
+                isOpen ? 'rotate-180' : ''
               }`}
             >
-              +
+              ▾
             </span>
           </button>
           {isOpen && (
-            <div className="px-2 pb-5 pt-1 text-sm md:text-base leading-6 text-[var(--common-color-text)]">
+            <div className="mt-2 p-8 rounded-[15px] bg-[var(--common-color-surface-alt)] text-base leading-[1.375] text-[var(--common-color-text)]">
               <ContentSdkRichText field={descField} />
             </div>
           )}
@@ -143,7 +147,7 @@ export const Standard = (props: CommonAccordionProps): JSX.Element => {
         <ContentSdkText
           field={fields.Title}
           tag="h2"
-          className="text-2xl md:text-3xl font-bold text-[var(--common-color-title)] mb-6 block"
+          className="text-[32px] leading-[1.25] font-bold text-[var(--common-color-title)] text-center mt-10 mb-6 block"
         />
       )}
 

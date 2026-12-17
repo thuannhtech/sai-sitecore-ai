@@ -63,12 +63,12 @@ const IconCard = ({
   item,
   isEditing,
   showDescription = true,
-  compact = false,
+  variant = 'four',
 }: {
   item: CommonIconItem;
   isEditing: boolean;
   showDescription?: boolean;
-  compact?: boolean;
+  variant?: 'three' | 'four' | 'five';
 }): JSX.Element => {
   const iconField = item.fields?.Icon;
   const titleField = item.fields?.Title;
@@ -76,23 +76,29 @@ const IconCard = ({
   const urlField = item.fields?.URL;
   const hasLink = Boolean(urlField?.value?.href);
 
+  const imgClass =
+    variant === 'four'
+      ? 'h-[128px] lg:h-[178px] w-auto object-scale-down mb-8 mx-auto'
+      : 'h-[60px] w-auto object-scale-down mb-6 mx-auto';
+
+  const titleClass =
+    variant === 'five'
+      ? 'text-base leading-6 font-normal text-[var(--common-color-title)] text-center block'
+      : 'text-[18px] leading-[26px] font-bold text-[var(--common-color-title)] text-center mb-3 block';
+
   const innerContent = (
     <>
       {(iconField?.value?.src || isEditing) && iconField && (
-        <div className="mb-3 flex justify-center">
+        <div className="flex justify-center">
           <ContentSdkImage
             field={iconField}
-            className={compact ? 'h-12 w-12 object-contain' : 'h-16 w-16 object-contain'}
-            {...getImageDimensions(iconField, 96, 96)}
+            className={imgClass}
+            {...getImageDimensions(iconField, variant === 'four' ? 180 : 80, variant === 'four' ? 180 : 80)}
           />
         </div>
       )}
       {(titleField?.value || isEditing) && (
-        <ContentSdkText
-          field={titleField}
-          tag="h3"
-          className="text-base md:text-lg font-bold text-[var(--common-color-title)] text-center block"
-        />
+        <ContentSdkText field={titleField} tag="h3" className={titleClass} />
       )}
     </>
   );
@@ -100,7 +106,7 @@ const IconCard = ({
   return (
     <div
       id={item.fields?.HTMLID?.value || undefined}
-      className="flex flex-col items-center text-center p-4 rounded-[var(--common-radius-card-sm)] transition-colors hover:bg-[var(--common-color-surface)]"
+      className="flex flex-col items-center text-center py-6 px-5 lg:px-10 rounded-[var(--common-radius-card-sm)] transition-colors hover:bg-[var(--common-color-surface)]"
     >
       {hasLink && urlField ? (
         <ContentSdkLink
@@ -116,7 +122,7 @@ const IconCard = ({
         <ContentSdkText
           field={descField}
           tag="p"
-          className="mt-2 text-sm leading-5 text-[var(--common-color-text-muted)] text-center"
+          className="text-base leading-6 text-[var(--common-color-text-muted)] text-center"
         />
       )}
     </div>
@@ -128,13 +134,13 @@ const renderIconGrid = ({
   gridClassName,
   showTitle,
   showDescription,
-  compact = false,
+  variant = 'four',
 }: {
   props: CommonIconsProps;
   gridClassName: string;
   showTitle: boolean;
   showDescription: boolean;
-  compact?: boolean;
+  variant?: 'three' | 'four' | 'five';
 }): JSX.Element => {
   const { fields, params, page } = props;
   const isEditing = page?.mode?.isEditing ?? false;
@@ -152,19 +158,19 @@ const renderIconGrid = ({
         <ContentSdkText
           field={fields.Title}
           tag="h2"
-          className="text-2xl md:text-3xl font-bold text-[var(--common-color-title)] text-center mb-8 block"
+          className="text-[32px] leading-[47px] font-bold text-[var(--common-color-title)] text-center mb-9 block"
         />
       )}
 
       {icons.length > 0 ? (
-        <div className={`grid gap-6 ${gridClassName}`}>
+        <div className={`grid gap-4 ${gridClassName}`}>
           {icons.map((item, idx) => (
             <IconCard
               key={item.id || idx}
               item={item}
               isEditing={isEditing}
               showDescription={showDescription}
-              compact={compact}
+              variant={variant}
             />
           ))}
         </div>
@@ -185,6 +191,7 @@ export const ThreeBlocks = (props: CommonIconsProps): JSX.Element =>
     gridClassName: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
     showTitle: true,
     showDescription: true,
+    variant: 'three',
   });
 
 export const FourBlocks = (props: CommonIconsProps): JSX.Element =>
@@ -193,6 +200,7 @@ export const FourBlocks = (props: CommonIconsProps): JSX.Element =>
     gridClassName: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
     showTitle: true,
     showDescription: true,
+    variant: 'four',
   });
 
 export const FourBlocksWithoutTitle = (props: CommonIconsProps): JSX.Element =>
@@ -201,6 +209,7 @@ export const FourBlocksWithoutTitle = (props: CommonIconsProps): JSX.Element =>
     gridClassName: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
     showTitle: false,
     showDescription: true,
+    variant: 'four',
   });
 
 export const FiveBlocks = (props: CommonIconsProps): JSX.Element =>
@@ -209,7 +218,7 @@ export const FiveBlocks = (props: CommonIconsProps): JSX.Element =>
     gridClassName: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
     showTitle: true,
     showDescription: false,
-    compact: true,
+    variant: 'five',
   });
 
 export const Default = (props: CommonIconsProps): JSX.Element => {

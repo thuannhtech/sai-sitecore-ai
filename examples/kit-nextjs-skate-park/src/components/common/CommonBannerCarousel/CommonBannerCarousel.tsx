@@ -256,7 +256,7 @@ const CarouselView = ({
       className={`common-banner-carousel relative w-full overflow-hidden mb-6 ${params?.styles || ''}`}
       id={htmlId}
     >
-      <div className="relative w-full">
+      <div className="relative w-full rounded-[12px] overflow-hidden">
         <SlideContent slide={currentSlide} isEditing={isEditing} />
 
         {slides.length > 1 && (
@@ -282,7 +282,7 @@ const CarouselView = ({
       </div>
 
       {slides.length > 1 && (
-        <div className="flex items-center justify-center gap-3 mt-3">
+        <div className="flex items-center justify-center gap-4 mt-5">
           <div className="flex items-center gap-2">
             {slides.map((slide, idx) => (
               <button
@@ -290,10 +290,11 @@ const CarouselView = ({
                 type="button"
                 aria-label={`Go to slide ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 rounded-full transition-all border-0 cursor-pointer ${idx === safeIndex
-                    ? 'w-6 bg-[var(--common-color-primary)]'
-                    : 'w-2.5 bg-[var(--common-color-border)]'
-                  }`}
+                className={`h-1 w-12 sm:w-[100px] rounded-[12px] transition-all border-0 cursor-pointer ${
+                  idx === safeIndex
+                    ? 'bg-[var(--common-color-primary)]'
+                    : 'bg-[var(--common-color-border)]'
+                }`}
               />
             ))}
           </div>
@@ -302,7 +303,7 @@ const CarouselView = ({
               type="button"
               aria-label={isPlaying ? 'Pause autoplay' : 'Play autoplay'}
               onClick={() => setIsPlaying((prev) => !prev)}
-              className="text-xs font-semibold px-3 py-1 rounded-[var(--common-radius-button)] border border-[var(--common-color-border)] bg-[var(--common-color-surface)] text-[var(--common-color-text)] cursor-pointer"
+              className="text-xs font-semibold px-6 py-1.5 rounded-[40px] bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] hover:bg-[var(--common-color-primary-hover)] cursor-pointer border-0"
             >
               {isPlaying ? 'Pause' : 'Play'}
             </button>
