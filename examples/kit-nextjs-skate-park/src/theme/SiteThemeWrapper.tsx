@@ -1,5 +1,6 @@
 import React, { JSX } from 'react';
 import './tokens.css';
+import '../styles/common/sxa-utilities.css';
 import { resolveSiteTheme, ThemeTokenOverrides } from './theme-registry';
 
 interface SiteThemeWrapperProps {

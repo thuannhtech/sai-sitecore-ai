@@ -9,6 +9,7 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
+import './CommonAccordion.css';
 
 export interface AccordionItemData {
   id?: string;

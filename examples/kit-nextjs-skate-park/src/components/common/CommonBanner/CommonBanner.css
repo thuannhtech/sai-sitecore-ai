@@ -1,0 +1,86 @@
+/*
+ * CommonBanner component styles
+ * Migrated from legacy component-brother-banner.scss and scoped under .common-banner
+ */
+
+.common-banner {
+  position: relative;
+  margin: 0 auto;
+  height: max-content;
+  font-family: var(--common-font-sans);
+}
+
+.common-banner .banner-img-container {
+  position: relative;
+}
+
+.common-banner .banner-img {
+  width: 100%;
+  border-radius: var(--common-radius-card, 15px);
+}
+
+.common-banner .banner-content-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  height: max-content;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.common-banner .banner-content {
+  background: var(--common-color-overlay-bg, rgba(255, 255, 255, 0.85));
+  border-radius: 5px 5px 50px 5px;
+}
+
+.common-banner .banner-content-title {
+  font-family: var(--common-font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 47px;
+  color: var(--common-color-title);
+  width: 100%;
+  display: block;
+}
+
+.common-banner .banner-content-text {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--common-color-text);
+}
+
+.common-banner a[target='_blank'].button-external-link::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+@media screen and (max-width: 639px) {
+  .common-banner .banner-content-container {
+    position: static;
+  }
+
+  .common-banner .banner-img {
+    border-radius: 0;
+  }
+
+  .common-banner .banner-content {
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .common-banner .banner-content-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}

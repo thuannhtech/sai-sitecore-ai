@@ -10,6 +10,7 @@ import {
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
 import { getImageDimensions } from '../../../theme/image-utils';
+import './CommonIcons.css';
 
 export interface CommonIconItem {
   id?: string;

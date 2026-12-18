@@ -1,0 +1,29 @@
+/*
+ * CommonAccordion component styles
+ * Migrated from legacy component-brother-custom-accordion.scss and scoped under .common-accordion
+ */
+
+.common-accordion {
+  font-family: var(--common-font-sans);
+}
+
+.common-accordion li {
+  list-style-position: inside;
+}
+
+.common-accordion .accordion-title {
+  font-family: var(--common-font-sans);
+  font-weight: 700;
+  color: var(--common-color-title);
+}
+
+.common-accordion .accordion-button {
+  border-radius: var(--common-radius-card, 15px);
+  font-family: var(--common-font-sans);
+  color: var(--common-color-title);
+  transition: background-color 0.2s ease;
+}
+
+.common-accordion .accordion-button:hover {
+  background-color: #e4e4e4;
+}

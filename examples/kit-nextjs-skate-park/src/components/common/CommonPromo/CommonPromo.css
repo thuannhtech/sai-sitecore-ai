@@ -1,0 +1,62 @@
+/*
+ * CommonPromo component styles
+ * Migrated from legacy component-brothers-promo.scss and scoped under .common-promo
+ */
+
+.common-promo {
+  font-family: var(--common-font-sans);
+  box-sizing: border-box;
+}
+
+.common-promo.promo-2-block .component-content {
+  height: 100%;
+  border-radius: var(--common-radius-card, 15px);
+}
+
+.common-promo.promo-brother-action-block {
+  background-color: var(--common-color-surface, #f6f6f6);
+  border-radius: 4px;
+}
+
+.common-promo.promo-brother-action-block .promo-action-block-row {
+  border-radius: 20px;
+  background-color: var(--common-color-primary, #1965e1);
+}
+
+.common-promo.promo-brother-action-block .field-promotitle {
+  color: var(--common-color-primary-fg, #ffffff);
+}
+
+.common-promo .brother-promo-why-brother-genuine .promo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.common-promo .brother-promo-big-image-top-title {
+  font-weight: 700;
+  color: var(--common-color-title);
+}
+
+.common-promo .brother-promo-big-image-top-img img {
+  border-radius: var(--common-radius-card, 15px);
+  width: 100%;
+  height: auto;
+}
+
+.common-promo a[target='_blank'].button-external-link::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+@media screen and (max-width: 639px) {
+  .common-promo .brother-promo-big-image-top-img img {
+    border-radius: var(--common-radius-card-sm, 8px);
+  }
+}

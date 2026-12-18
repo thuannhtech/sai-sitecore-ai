@@ -1,0 +1,15 @@
+{
+  "$schema": "../../.sitecore/schemas/ModuleFile.schema.json",
+  "namespace": "Migration.Pages",
+  "items": {
+    "path": "migration-pages",
+    "includes": [
+      {
+        "name": "about-brother",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/about/about-brother",
+        "scope": "singleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

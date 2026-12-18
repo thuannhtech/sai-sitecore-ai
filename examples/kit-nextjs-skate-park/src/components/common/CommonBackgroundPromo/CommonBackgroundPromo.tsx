@@ -12,6 +12,7 @@ import {
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
 import { getImageDimensions } from '../../../theme/image-utils';
+import './CommonBackgroundPromo.css';
 
 interface DroplinkItem {
   id?: string;

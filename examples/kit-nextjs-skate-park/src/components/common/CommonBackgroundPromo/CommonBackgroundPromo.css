@@ -1,0 +1,20 @@
+/*
+ * CommonBackgroundPromo component styles
+ * Scoped under .common-background-promo
+ */
+
+.common-background-promo {
+  font-family: var(--common-font-sans);
+  position: relative;
+}
+
+.common-background-promo--ell .ell-overlay-content {
+  background: var(--common-color-overlay-bg, rgba(255, 255, 255, 0.9));
+  border-radius: 5px 5px 50px 5px;
+}
+
+@media screen and (max-width: 639px) {
+  .common-background-promo--ell .ell-overlay-content {
+    border-radius: 0;
+  }
+}

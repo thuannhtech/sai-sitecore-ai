@@ -1,0 +1,36 @@
+/*
+ * CommonBannerCarousel component styles
+ * Migrated from legacy component-brother-carousel.scss and scoped under .common-banner-carousel
+ */
+
+.common-banner-carousel {
+  font-family: var(--common-font-sans);
+}
+
+.common-banner-carousel .swiper-info {
+  background: var(--common-color-overlay-bg, rgba(255, 255, 255, 0.85));
+}
+
+.common-banner-carousel .swiper-title {
+  font-family: var(--common-font-sans);
+  color: var(--common-color-title);
+}
+
+@media screen and (min-width: 768px) {
+  .common-banner-carousel .swiper-item img,
+  .common-banner-carousel .single-banner img {
+    max-height: 450px;
+  }
+
+  .common-banner-carousel .swiper-info {
+    width: fit-content;
+    min-width: 20%;
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .common-banner-carousel .swiper-info {
+    border-radius: 5px 5px 50px 5px;
+  }
+}

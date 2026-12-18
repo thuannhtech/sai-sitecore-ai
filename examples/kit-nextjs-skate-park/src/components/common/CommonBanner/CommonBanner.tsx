@@ -14,6 +14,7 @@ import {
 import { ComponentProps } from 'lib/component-props';
 import { SiteThemeWrapper } from '../../../theme/SiteThemeWrapper';
 import { getImageDimensions } from '../../../theme/image-utils';
+import './CommonBanner.css';
 
 interface DroplinkItem {
   id?: string;
