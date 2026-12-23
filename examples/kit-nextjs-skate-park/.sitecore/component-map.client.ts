@@ -37,6 +37,8 @@ import * as Menu from 'src/components/Menu/Menu';
 import * as HomePagePersonalizedForYou from 'src/components/HomePagePersonalizedForYou/HomePagePersonalizedForYou';
 import * as CustomSitecoreForm from 'src/components/forms/CustomSitecoreForm';
 import * as BasicForm from 'src/components/forms/BasicForm';
+import * as CommonFaqSearch from 'src/components/common/CommonFaqSearch/CommonFaqSearch';
+import * as CommonBrowserCategory from 'src/components/common/CommonBrowserCategory/CommonBrowserCategory';
 import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
 import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
 import * as CommonAccordion from 'src/components/common/CommonAccordion/CommonAccordion';
@@ -86,6 +88,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HomePagePersonalizedForYou', { ...HomePagePersonalizedForYou }],
   ['CustomSitecoreForm', { ...CustomSitecoreForm }],
   ['BasicForm', { ...BasicForm }],
+  ['CommonFaqSearch', { ...CommonFaqSearch }],
+  ['CommonBrowserCategory', { ...CommonBrowserCategory }],
   ['CommonBannerCarousel', { ...CommonBannerCarousel }],
   ['CommonBanner', { ...CommonBanner }],
   ['CommonAccordion', { ...CommonAccordion }],

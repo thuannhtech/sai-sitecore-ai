@@ -1,0 +1,34 @@
+---
+ID: "258d6ff5-2eda-442d-b382-33c167add580"
+Parent: "b1b2c3d4-1009-4000-8000-000000000001"
+Template: "a1b2c3d4-1009-4000-8000-000000000002"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons/Support Icon Email"
+SharedFields:
+- ID: "a1b2c3d4-1009-4000-8000-000000000010"
+  Hint: Icon
+  Value: |
+    <image mediaid="{5B54D002-5063-41CB-9367-F21AE332C50E}" alt="email technical support" height="" width="" hspace="" vspace=""></image>
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T050000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e1b26ff5-2eda-442d-b382-33c167add580"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T050000Z
+    - ID: "a1b2c3d4-1009-4000-8000-000000000011"
+      Hint: Title
+      Value: Email Customer Care Team
+    - ID: "a1b2c3d4-1009-4000-8000-000000000012"
+      Hint: Description
+      Value: Simply submit your technical support enquiry by sending email
+    - ID: "a1b2c3d4-1009-4000-8000-000000000013"
+      Hint: CTA 1
+      Value: |
+        <link text="Email Us" linktype="external" url="/support/contact/submit-enquiry" anchor="" target="" />

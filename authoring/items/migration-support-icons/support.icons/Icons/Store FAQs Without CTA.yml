@@ -1,0 +1,34 @@
+---
+ID: "145d9384-ecd9-42fb-bc44-dc3174f79826"
+Parent: "b1b2c3d4-1009-4000-8000-000000000001"
+Template: "a1b2c3d4-1009-4000-8000-000000000002"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons/Store FAQs Without CTA"
+SharedFields:
+- ID: "a1b2c3d4-1009-4000-8000-000000000010"
+  Hint: Icon
+  Value: |
+    <image mediaid="{E2C7D156-C576-4B24-BC67-6F14F060B579}" />
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T050000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e1b29384-ecd9-42fb-bc44-dc3174f79826"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T050000Z
+    - ID: "a1b2c3d4-1009-4000-8000-000000000011"
+      Hint: Title
+      Value: Store FAQs
+    - ID: "a1b2c3d4-1009-4000-8000-000000000012"
+      Hint: Description
+      Value: View the most frequently asked questions related to the Brother store's payment, shipping and returns.
+    - ID: "a1b2c3d4-1009-4000-8000-000000000013"
+      Hint: CTA 1
+      Value: |
+        <link text="" anchor="" linktype="internal" class="" title="" target="" querystring="" id="{9DE19484-81C1-4C10-8BC0-36690B634E92}" />

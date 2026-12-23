@@ -38,6 +38,7 @@ Confirm these 4 items before writing `.tsx`:
   - Image (`Desktop Image` / `Mobile Image`) -> `ImageField` + `<NextImage />`
   - Link (`CTA 1 URL` / `CTA 2 URL`...) -> `LinkField` + `<Link />`
   - Droplink (`ImageAlignment`, `TitleTag`...) -> normalized helper (`DroplinkItem | Field<string> | null`)
+  - Treelist / Child Collections (`IconList`, `Categories`, `Slides`, `Items`...) -> dedicated child item template (`Common<Name>Item`) + resolver supporting both `fields.<TreelistField>` and `fields.children`
   - Placeholder -> `<AppPlaceholder />`
   - Editing mode -> `page?.mode?.isEditing ?? false`
 - **Common Variants**: Consolidate common Scriban variants as named exports (`Default`, `LeftOrRightImage`, `MultipleCTAs`, `TwoBlock`, `ThreeBlock`, `FourBlock`, `FourBlockOverlay`, `BigCenterImage`, `BottomTitle`, `ActionBlock`, ...) in the same `.tsx` file, and support auto-dispatching via `params.styles` if legacy SXA classes are present. Named export names must match the item names under **Headless Variants** exactly.
@@ -59,6 +60,7 @@ Confirm these 4 items before writing `.tsx`:
 Create `.yml` files in `sai-sitecore-ai/authoring/items/common-components/` (ensuring unique UUIDs for every item and field):
 1. **Templates (`common.templates/Common/`)**:
    - Data Template: `/sitecore/templates/Feature/Common/Common<Name>` + Section + Fields.
+   - Child Item Template (mandatory if the component renders child items / `Treelist` collections): `/sitecore/templates/Feature/Common/Common<Name>Item` (e.g., `Title`, `Image`, `URL`, `SubCategories`), referenced by a `Treelist` field on `Common<Name>`, and when migrating a page datasource, always create the child items under the datasource and map their `{GUID}|{GUID}` into that `Treelist` field.
    - Parameters Template (if needed): `/sitecore/templates/Feature/Common/Common<Name> Parameters`.
 2. **Rendering (`common.renderings/Common/`)**:
    - `/sitecore/layout/Renderings/Project/Common/Common<Name>.yml`: set `componentName: Common<Name>`, `Datasource Template`, `Parameters Template`, `Datasource Location`.

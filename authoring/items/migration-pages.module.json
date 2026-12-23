@@ -5,8 +5,20 @@
     "path": "migration-pages",
     "includes": [
       {
-        "name": "about-brother",
-        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/about/about-brother",
+        "name": "about-australia",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/about/about-australia",
+        "scope": "singleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "supplies",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/supplies",
+        "scope": "singleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "support",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/support",
         "scope": "singleItem",
         "allowedPushOperations": "CreateAndUpdate"
       }

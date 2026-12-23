@@ -1,0 +1,19 @@
+{
+  "$schema": "../../.sitecore/schemas/ModuleFile.schema.json",
+  "namespace": "Migration.SupportIcons",
+  "items": {
+    "path": "migration-support-icons",
+    "includes": [
+      {
+        "name": "common.iconitem.template",
+        "path": "/sitecore/templates/Feature/CommonIconItem",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "support.icons",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

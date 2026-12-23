@@ -1,0 +1,34 @@
+---
+ID: "93c03595-d110-4130-a2a2-04b20a2c4aa7"
+Parent: "b1b2c3d4-1009-4000-8000-000000000001"
+Template: "a1b2c3d4-1009-4000-8000-000000000002"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons/Support Icon Software Development Kit"
+SharedFields:
+- ID: "a1b2c3d4-1009-4000-8000-000000000010"
+  Hint: Icon
+  Value: |
+    <image mediaid="{94296E3B-C173-4D71-A8F2-6D1AE50DE30D}" ></image>
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T050000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e1b23595-d110-4130-a2a2-04b20a2c4aa7"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T050000Z
+    - ID: "a1b2c3d4-1009-4000-8000-000000000011"
+      Hint: Title
+      Value: Software Development Kit (SDK)
+    - ID: "a1b2c3d4-1009-4000-8000-000000000012"
+      Hint: Description
+      Value: Brother Software Development Kits (SDK) for integrating printing into your application
+    - ID: "a1b2c3d4-1009-4000-8000-000000000013"
+      Hint: CTA 1
+      Value: |
+        <link text="" anchor="" linktype="internal" class="" title=""  querystring="" id="{F7C2FEA8-0A9C-43ED-95BC-D87CE4C82042}" />

@@ -1,0 +1,282 @@
+/*
+ * CommonSupportIcons component styles
+ * Migrated from legacy component-warranty-repair.scss, component-genuine-recycling.scss,
+ * component-customer-service.scss, and component-service-support.scss
+ * Scoped under .common-support-icons
+ */
+
+.common-support-icons {
+  font-family: var(--common-font-sans);
+}
+
+/* Support Icon - 4 Blocks (.cxa-warranty-repair-component) & 3 Blocks (.cxa-genuine-recycling-component) */
+.common-support-icons .cxa-warranty-repair-component .warranty-repair,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling {
+  display: flex;
+  height: 100%;
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__link,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__link {
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  text-decoration: none;
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__content,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__content {
+  background-color: var(--common-color-bg);
+  border-radius: 12px;
+  padding: 32px 15px;
+  text-align: center;
+  border: 1px solid var(--common-color-border);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__content:hover,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__content:hover {
+  border-color: var(--common-color-primary);
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__content:hover .warranty-repair__icon,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__content:hover .genuine-recycling__icon {
+  background: color-mix(in srgb, var(--common-color-primary) 18%, white);
+}
+
+.common-support-icons
+  .cxa-warranty-repair-component
+  .warranty-repair__content:hover
+  .warranty-repair__main-content,
+.common-support-icons
+  .cxa-genuine-recycling-component
+  .genuine-recycling__content:hover
+  .genuine-recycling__main-content {
+  color: var(--common-color-primary);
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__icon,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__icon {
+  background: color-mix(in srgb, var(--common-color-primary) 10%, white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  transition: background-color 0.2s ease;
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__icon img,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__main-content,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__main-content {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--common-color-title);
+}
+
+.common-support-icons .cxa-warranty-repair-component .warranty-repair__sub-content,
+.common-support-icons .cxa-genuine-recycling-component .genuine-recycling__sub-content {
+  color: var(--common-color-text-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Support Icon - 2 Blocks (.cxa-customer-service-component) */
+.common-support-icons .cxa-customer-service-component .customer-service {
+  height: 100%;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__content {
+  background-color: var(--common-color-bg);
+  border-radius: 12px;
+  padding: 40px;
+  border: 1px solid var(--common-color-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__content--header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0 24px;
+  width: 100%;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__icon {
+  background: var(--common-color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__main-content {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--common-color-title);
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__sub-content {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--common-color-text-muted);
+  margin-top: 8px;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__body {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__body--btn-border {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: var(--common-radius-button, 9999px);
+  border: 1px solid var(--common-color-primary);
+  color: var(--common-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__body--btn-border:hover {
+  background-color: var(--common-color-primary);
+  color: var(--common-color-primary-fg);
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__body--link {
+  color: var(--common-color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.common-support-icons .cxa-customer-service-component .customer-service__body--note {
+  font-size: 14px;
+  color: var(--common-color-text-muted);
+  width: 100%;
+}
+
+/* Support Icon - 2 Blocks Without CTA (.cxa-service-support-component) */
+.common-support-icons .cxa-service-support-component .service-support {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.common-support-icons .cxa-service-support-component .service-support__content {
+  background-color: var(--common-color-bg);
+  border-radius: 12px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 4px 24px;
+  align-items: center;
+  border: 1px solid var(--common-color-border);
+  height: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.common-support-icons .cxa-service-support-component .service-support__content:hover {
+  border-color: var(--common-color-primary);
+}
+
+.common-support-icons .cxa-service-support-component .service-support__content:hover .service-support__icon {
+  background: color-mix(in srgb, var(--common-color-primary) 18%, white);
+}
+
+.common-support-icons
+  .cxa-service-support-component
+  .service-support__content:hover
+  .service-support__main-content {
+  color: var(--common-color-primary);
+}
+
+.common-support-icons .cxa-service-support-component .service-support__icon {
+  grid-row: 1 / span 2;
+  background: color-mix(in srgb, var(--common-color-primary) 10%, white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  transition: background-color 0.2s ease;
+}
+
+.common-support-icons .cxa-service-support-component .service-support__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.common-support-icons .cxa-service-support-component .service-support__main-content {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--common-color-title);
+  align-self: flex-end;
+}
+
+.common-support-icons .cxa-service-support-component .service-support__sub-content {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--common-color-text-muted);
+  align-self: flex-start;
+}
+
+@media screen and (max-width: 639px) {
+  .common-support-icons .cxa-warranty-repair-component .warranty-repair__content,
+  .common-support-icons .cxa-genuine-recycling-component .genuine-recycling__content {
+    padding: 16px 8px;
+  }
+
+  .common-support-icons .cxa-warranty-repair-component .warranty-repair__icon,
+  .common-support-icons .cxa-genuine-recycling-component .genuine-recycling__icon,
+  .common-support-icons .cxa-customer-service-component .customer-service__icon,
+  .common-support-icons .cxa-service-support-component .service-support__icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .common-support-icons .cxa-customer-service-component .customer-service__content {
+    padding: 24px;
+  }
+
+  .common-support-icons .cxa-service-support-component .service-support__content {
+    grid-template-columns: 60px 1fr;
+    padding: 16px 20px;
+    gap: 4px 16px;
+  }
+}

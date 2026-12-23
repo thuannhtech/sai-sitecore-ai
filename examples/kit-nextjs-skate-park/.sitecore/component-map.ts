@@ -63,8 +63,11 @@ import * as Footer from 'src/components/Footer/Footer';
 import * as footerprops from 'src/components/Footer/footer.props';
 import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
+import * as CommonSupportIcons from 'src/components/common/CommonSupportIcons/CommonSupportIcons';
 import * as CommonPromo from 'src/components/common/CommonPromo/CommonPromo';
 import * as CommonIcons from 'src/components/common/CommonIcons/CommonIcons';
+import * as CommonFaqSearch from 'src/components/common/CommonFaqSearch/CommonFaqSearch';
+import * as CommonBrowserCategory from 'src/components/common/CommonBrowserCategory/CommonBrowserCategory';
 import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
 import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
 import * as CommonBackgroundPromo from 'src/components/common/CommonBackgroundPromo/CommonBackgroundPromo';
@@ -144,8 +147,11 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['footer', { ...footerprops }],
   ['ContentBlock', { ...ContentBlock }],
   ['Container', { ...Container }],
+  ['CommonSupportIcons', { ...CommonSupportIcons }],
   ['CommonPromo', { ...CommonPromo }],
   ['CommonIcons', { ...CommonIcons }],
+  ['CommonFaqSearch', { ...CommonFaqSearch, componentType: 'client' }],
+  ['CommonBrowserCategory', { ...CommonBrowserCategory, componentType: 'client' }],
   ['CommonBannerCarousel', { ...CommonBannerCarousel, componentType: 'client' }],
   ['CommonBanner', { ...CommonBanner, componentType: 'client' }],
   ['CommonBackgroundPromo', { ...CommonBackgroundPromo }],

@@ -318,7 +318,7 @@ export const WithoutVideo = (props: CommonBannerProps): JSX.Element => {
       className={`common-banner relative mx-auto ${params?.styles || ''}`}
       id={data.htmlId || params?.RenderingIdentifier}
     >
-      <div className="relative w-full">
+      <div className="relative w-full min-h-[260px] sm:min-h-[380px] bg-[var(--common-color-surface-alt)]">
         <BannerMedia
           desktopImage={data.desktopImage}
           mobileImage={data.mobileImage}
@@ -368,7 +368,7 @@ export const WithoutVideoAndCTAs = (props: CommonBannerProps): JSX.Element => {
       className={`common-banner relative mx-auto ${params?.styles || ''}`}
       id={data.htmlId || params?.RenderingIdentifier}
     >
-      <div className="relative w-full">
+      <div className="relative w-full min-h-[260px] sm:min-h-[380px] bg-[var(--common-color-surface-alt)]">
         <BannerMedia
           desktopImage={data.desktopImage}
           mobileImage={data.mobileImage}
@@ -488,7 +488,7 @@ export const WithIcon = (props: CommonBannerProps): JSX.Element => {
       className={`common-banner relative mx-auto ${params?.styles || ''}`}
       id={data.htmlId || params?.RenderingIdentifier}
     >
-      <div className="relative w-full">
+      <div className="relative w-full min-h-[260px] sm:min-h-[380px] bg-[var(--common-color-surface-alt)]">
         <BannerMedia
           desktopImage={data.desktopImage}
           mobileImage={data.mobileImage}

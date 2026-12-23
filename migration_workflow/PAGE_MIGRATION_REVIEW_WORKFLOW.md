@@ -46,16 +46,19 @@ Use `sc-marketer` MCP to inspect the migrated page on SitecoreAI:
 
 ---
 
-## Step 2: Compare with SXP JSON & Prepare Review Table
+## Step 2: Compare with SXP JSON, Scriban HTML & Prepare Review Table
 
-Open the SXP export in `json_output/` (e.g., `json_output/en_<page>_<GUID>.json`) and compare it against Step 1:
+Open both the SXP page export (`json_output/en_<page>_<GUID>.json`) and the mapping/Scriban export (`json_output/en_<page>_<GUID>_ai_mapping.txt`), then compare against Step 1:
 
 1. Filter renderings under `main` (exclude `PartialDesign Dynamic Placeholder`, `header`, and `footer`).
-2. Compare component by component in placeholder order and produce a **Pre-Update Review Table**:
+2. **Scriban HTML-to-Component Variant Verification (Mandatory)**:
+   - For every rendering with `parameterKey: "FieldNames"` in `*_ai_mapping.txt`, inspect `variantNodes[].fields.Template` (the legacy Scriban HTML/markup and CSS classes, e.g. `<div class="brother-promo-2-block">`, `<div class="banner-img-container">`).
+   - Cross-check that Scriban HTML structure, field names, and CSS classes against the named export variants in the target Next.js component (`src/components/common/Common<Name>/Common<Name>.tsx`) **and** the Headless Variants in SitecoreAI (`/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/Common<Name>`) to pick the exact matching `FieldNames` GUID (do not guess by display name alone).
+3. Compare component by component in placeholder order and produce a **Pre-Update Review Table**:
    - **Missing/unmigrated components** (flag to the user if any).
    - **`Row Splitter`**: check `EnabledPlaceholders` (enable only active rows or keep empty slots as requested), `SplitterSize`, `Styles1..8`.
    - **`Column Splitter`**: check `EnabledPlaceholders` (exact column count, e.g., `1,2,3,4`), `SplitterSize`, `ColumnWidth1..8`, `Styles1..8`.
-   - **Leaf Components** (`CommonBanner`, `CommonPromo`, `Rich Text`, etc.): check `GridParameters`, `FieldNames` (map SXP variant name → SitecoreAI Variant ID), `Styles`.
+   - **Leaf Components** (`CommonBanner`, `CommonPromo`, `RichText`, etc.): check `GridParameters`, `FieldNames` (verified via Scriban HTML → Next.js variant → SitecoreAI Variant ID), `Styles`.
 
 > **Review Rule:** Always present the exact `uid`, current `s:par`, proposed `s:par`, and any unresolved `Styles` GUIDs for confirmation before editing YAML.
 

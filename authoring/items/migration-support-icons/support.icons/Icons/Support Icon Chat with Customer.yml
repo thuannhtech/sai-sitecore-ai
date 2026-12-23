@@ -1,0 +1,31 @@
+---
+ID: "a3f55ab4-5bbb-49cc-9654-d5b1f83e4733"
+Parent: "b1b2c3d4-1009-4000-8000-000000000001"
+Template: "a1b2c3d4-1009-4000-8000-000000000002"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons/Support Icon Chat with Customer"
+SharedFields:
+- ID: "a1b2c3d4-1009-4000-8000-000000000010"
+  Hint: Icon
+  Value: |
+    <image mediaid="{137D6A57-DA0E-485A-AD62-0C22EA28D712}" alt="chat with technical support" height="" width="" hspace="" vspace="" />
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T050000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e1b25ab4-5bbb-49cc-9654-d5b1f83e4733"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T050000Z
+    - ID: "a1b2c3d4-1009-4000-8000-000000000011"
+      Hint: Title
+      Value: Chat with Customer Care Team
+    - ID: "a1b2c3d4-1009-4000-8000-000000000012"
+      Hint: Description
+      Value: |
+        Our chatbot is currently undergoing improvements to better support you. While it's temporarily offline, please <a href="/contents/contact-technical-support">email us</a> and our team will be happy to assist you.

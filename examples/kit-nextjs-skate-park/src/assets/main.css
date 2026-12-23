@@ -15,3 +15,20 @@
 /* responsive classes are in base/tailwind-bootstrap-grid */
 @source inline("col-{1..12}");
 @source inline("offset-{1..12}");
+
+/* Fix tailwind-bootstrap-grid breakpoint order so 1024px does not override 1200px/1400px */
+@layer base {
+  :root {
+    @media (min-width: 1200px) {
+      --container-max-width: 1200px;
+    }
+    @media (min-width: 1400px) {
+      --container-max-width: 1400px;
+    }
+  }
+}
+
+/* Restore standard Bootstrap behavior: .container-fluid is full-width unless constrained by .mw-* */
+.container-fluid:not([class*="mw-"]) {
+  max-width: 100%;
+}

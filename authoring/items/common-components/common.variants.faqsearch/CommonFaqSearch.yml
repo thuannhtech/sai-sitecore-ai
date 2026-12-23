@@ -1,0 +1,19 @@
+---
+ID: "a1b2c3d4-300b-4000-8000-000000000001"
+Parent: "ab1a51e0-8157-4271-ac53-f5509a072e1a"
+Template: "49c111d0-6867-4798-a724-1f103166e6e9"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonFaqSearch"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T094500Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "b3000001-300b-4000-8000-000000000001"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T094500Z

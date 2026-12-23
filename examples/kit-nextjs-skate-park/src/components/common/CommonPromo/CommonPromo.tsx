@@ -342,7 +342,7 @@ export const LeftOrRightImage = (props: CommonPromoProps): JSX.Element => {
       className={`py-[var(--common-space-section-y)] px-4 font-[var(--common-font-sans)] ${styles}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="w-full">
         <div
           className={`rounded-[var(--common-radius-card)] overflow-hidden flex flex-col md:flex-row items-center gap-8 p-6 md:p-10 bg-[var(--common-color-surface)] text-[var(--common-color-text)] ${
             data.alignment === 'right' ? 'md:flex-row-reverse' : ''
@@ -387,7 +387,7 @@ export const MultipleCTAs = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-4xl mx-auto rounded-[var(--common-radius-card)] p-6 md:p-10 bg-[var(--common-color-surface)] text-[var(--common-color-text)] flex flex-col gap-4"
+        className="w-full rounded-[var(--common-radius-card)] p-6 md:p-10 bg-[var(--common-color-surface)] text-[var(--common-color-text)] flex flex-col gap-4"
         style={{
           ...(data.bgColor ? { backgroundColor: data.bgColor } : {}),
           ...(data.textColor ? { color: data.textColor } : {}),
@@ -598,7 +598,7 @@ export const BigCenterImage = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-5xl mx-auto flex flex-col items-center text-center"
+        className="w-full flex flex-col items-center text-center"
         style={{
           ...(data.bgColor ? { backgroundColor: data.bgColor } : {}),
           ...(data.textColor ? { color: data.textColor } : {}),
@@ -644,7 +644,7 @@ export const BottomTitle = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-5xl mx-auto flex flex-col items-center text-center gap-4"
+        className="w-full flex flex-col items-center text-center gap-4"
         style={{
           ...(data.bgColor ? { backgroundColor: data.bgColor } : {}),
           ...(data.textColor ? { color: data.textColor } : {}),
@@ -685,7 +685,7 @@ export const ActionBlock = (props: CommonPromoProps): JSX.Element => {
       className={`py-[var(--common-space-section-y)] px-4 font-[var(--common-font-sans)] ${styles}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="w-full">
         <div
           className="rounded-[20px] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)]"
           style={{
@@ -738,7 +738,7 @@ export const TwoBlockWithButton = (props: CommonPromoProps): JSX.Element => {
       className={`common-promo common-promo--2-block-btn py-6 ${params?.styles || ''}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full px-4">
         <div
           className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center rounded-[var(--common-radius-card)] overflow-hidden p-4 md:p-6 bg-[var(--common-color-surface)]"
           style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
@@ -911,7 +911,7 @@ export const ImageInBottom = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-7xl mx-auto px-4 flex flex-col gap-6 rounded-[var(--common-radius-card)] p-6 bg-[var(--common-color-surface)]"
+        className="w-full px-4 flex flex-col gap-6 rounded-[var(--common-radius-card)] p-6 bg-[var(--common-color-surface)]"
         style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
       >
         <div className="flex flex-col gap-3">
@@ -958,7 +958,7 @@ export const StepWithTitle = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-4xl mx-auto px-4 flex flex-col gap-4 p-6 rounded-[var(--common-radius-card)] bg-[var(--common-color-surface)]"
+        className="w-full px-4 flex flex-col gap-4 p-6 rounded-[var(--common-radius-card)] bg-[var(--common-color-surface)]"
         style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
       >
         {(data.title?.value || isEditing) && (
@@ -1101,26 +1101,26 @@ export const NoActionBlock = (props: CommonPromoProps): JSX.Element => {
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
-      className={`common-promo common-promo--no-action py-4 ${params?.styles || ''}`.trim()}
+      className={`common-promo common-promo--no-action py-6 ${params?.styles || ''}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full px-4">
         <div
-          className="rounded-[var(--common-radius-card)] bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] p-6 md:p-10"
+          className="text-center py-4 md:py-6"
           style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
         >
           {(data.title?.value || isEditing) && (
             <ContentSdkText
               field={data.title}
               tag={data.titleTag}
-              className="text-2xl md:text-3xl font-bold text-[var(--common-color-primary-fg)] mb-2 block"
+              className="text-[28px] md:text-[32px] leading-[36px] md:leading-[40px] font-bold text-[var(--common-color-title)] mb-3 block"
               style={data.textColor ? { color: data.textColor } : undefined}
             />
           )}
           {(data.description?.value || isEditing) && (
             <ContentSdkRichText
               field={data.description}
-              className="text-base leading-6 text-[var(--common-color-primary-fg)]/90"
+              className="text-base leading-6 text-[var(--common-color-text)]"
               style={data.textColor ? { color: data.textColor } : undefined}
             />
           )}
@@ -1147,7 +1147,7 @@ export const MediaContact = (props: CommonPromoProps): JSX.Element => {
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
       <div
-        className="max-w-4xl mx-auto px-4 p-6 rounded-[var(--common-radius-card-sm)] bg-[var(--common-color-surface)] border border-[var(--common-color-border)]"
+        className="w-full px-4 p-6 rounded-[var(--common-radius-card-sm)] bg-[var(--common-color-surface)] border border-[var(--common-color-border)]"
         style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
       >
         {(data.title?.value || isEditing) && (
@@ -1192,7 +1192,7 @@ const ContactOrPromoHorizontal = ({
       className={`common-promo common-promo--${variant} py-6 ${params?.styles || ''}`.trim()}
       id={data.htmlId || params?.RenderingIdentifier || undefined}
     >
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full px-4">
         <div
           className={`flex flex-col ${
             imagePosition === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'

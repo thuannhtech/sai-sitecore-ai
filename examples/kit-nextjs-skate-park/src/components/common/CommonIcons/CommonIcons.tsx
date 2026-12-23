@@ -5,6 +5,8 @@ import {
   LinkField,
   NextImage as ContentSdkImage,
   Link as ContentSdkLink,
+  RichText as ContentSdkRichText,
+  RichTextField,
   Text as ContentSdkText,
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
@@ -17,8 +19,13 @@ export interface CommonIconItem {
   fields?: {
     Icon?: ImageField;
     Title?: Field<string>;
-    Description?: Field<string>;
+    Description?: RichTextField;
     URL?: LinkField;
+    'CTA 1'?: LinkField;
+    CTA1?: LinkField;
+    'CTA 2'?: LinkField;
+    CTA2?: LinkField;
+    Remark?: Field<string>;
     HTMLID?: Field<string>;
   };
 }
@@ -60,6 +67,12 @@ const EmptyDatasourceFallback = ({
   );
 };
 
+const resolvePrimaryLink = (item: CommonIconItem): LinkField | undefined =>
+  item.fields?.['CTA 1'] || item.fields?.CTA1 || item.fields?.URL;
+
+const resolveSecondaryLink = (item: CommonIconItem): LinkField | undefined =>
+  item.fields?.['CTA 2'] || item.fields?.CTA2;
+
 const IconCard = ({
   item,
   isEditing,
@@ -74,7 +87,7 @@ const IconCard = ({
   const iconField = item.fields?.Icon;
   const titleField = item.fields?.Title;
   const descField = item.fields?.Description;
-  const urlField = item.fields?.URL;
+  const urlField = resolvePrimaryLink(item);
   const hasLink = Boolean(urlField?.value?.href);
 
   const imgClass =
@@ -119,10 +132,9 @@ const IconCard = ({
       ) : (
         <div className="flex flex-col items-center text-center">{innerContent}</div>
       )}
-      {showDescription && (descField?.value || isEditing) && (
-        <ContentSdkText
+      {showDescription && (descField?.value || isEditing) && descField && (
+        <ContentSdkRichText
           field={descField}
-          tag="p"
           className="text-base leading-6 text-[var(--common-color-text-muted)] text-center"
         />
       )}
@@ -152,7 +164,7 @@ const renderIconGrid = ({
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
-      className={`common-icons py-8 px-4 max-w-7xl mx-auto ${params?.styles || ''}`}
+      className={`common-icons w-full py-8 px-4 ${params?.styles || ''}`}
       id={fields.HTMLID?.value || params?.RenderingIdentifier}
     >
       {showTitle && (fields.Title?.value || isEditing) && (
@@ -221,6 +233,206 @@ export const FiveBlocks = (props: CommonIconsProps): JSX.Element =>
     showDescription: false,
     variant: 'five',
   });
+
+export const SupportFourBlocks = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const icons = resolveIcons(fields).slice(0, 4);
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons w-full py-8 px-4 ${params?.styles || ''}`}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier}
+    >
+      <div className="cxa-warranty-repair-component">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {icons.map((item, idx) => {
+            const cta = resolvePrimaryLink(item);
+            const hasLink = Boolean(cta?.value?.href);
+            const content = (
+              <div className="warranty-repair__content">
+                {(item.fields?.Icon?.value?.src || isEditing) && item.fields?.Icon && (
+                  <div className="warranty-repair__icon warranty-repair__icon--ink">
+                    <ContentSdkImage
+                      field={item.fields.Icon}
+                      className="img-fluid mx-auto icon-img"
+                      {...getImageDimensions(item.fields.Icon, 40, 40)}
+                    />
+                  </div>
+                )}
+                {(item.fields?.Title?.value || isEditing) && (
+                  <ContentSdkText
+                    field={item.fields?.Title}
+                    tag="h4"
+                    className="warranty-repair__main-content"
+                  />
+                )}
+                {(item.fields?.Description?.value || isEditing) && item.fields?.Description && (
+                  <ContentSdkRichText
+                    field={item.fields.Description}
+                    className="warranty-repair__sub-content"
+                  />
+                )}
+              </div>
+            );
+
+            return (
+              <div key={item.id || idx} className="warranty-repair">
+                {hasLink && cta ? (
+                  <ContentSdkLink field={cta} className="warranty-repair__link">
+                    {content}
+                  </ContentSdkLink>
+                ) : (
+                  <div className="warranty-repair__link">{content}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const SupportTwoBlocks = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const icons = resolveIcons(fields).slice(0, 2);
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons w-full py-8 px-4 ${params?.styles || ''}`}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier}
+    >
+      <div className="cxa-customer-service-component">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 service-row">
+          {icons.map((item, idx) => {
+            const cta1 = resolvePrimaryLink(item);
+            const cta2 = resolveSecondaryLink(item);
+            return (
+              <div key={item.id || idx} className="service-row__item">
+                <div className="customer-service">
+                  <div className="customer-service__content">
+                    <div className="customer-service__content--header">
+                      {(item.fields?.Icon?.value?.src || isEditing) && item.fields?.Icon && (
+                        <div className="customer-service__icon customer-service__icon--ink">
+                          <ContentSdkImage
+                            field={item.fields.Icon}
+                            className="img-fluid mx-auto icon-img"
+                            {...getImageDimensions(item.fields.Icon, 40, 40)}
+                          />
+                        </div>
+                      )}
+                      <div className="content-title">
+                        {(item.fields?.Title?.value || isEditing) && (
+                          <ContentSdkText
+                            field={item.fields?.Title}
+                            tag="h3"
+                            className="customer-service__main-content"
+                          />
+                        )}
+                        {(item.fields?.Description?.value || isEditing) && item.fields?.Description && (
+                          <ContentSdkRichText
+                            field={item.fields.Description}
+                            className="customer-service__sub-content"
+                          />
+                        )}
+                      </div>
+                    </div>
+                    <div className="customer-service__body">
+                      {cta1?.value?.href && (
+                        <ContentSdkLink field={cta1} className="customer-service__body--btn-border" />
+                      )}
+                      {cta2?.value?.href && (
+                        <ContentSdkLink field={cta2} className="customer-service__body--link" />
+                      )}
+                      {(item.fields?.Remark?.value || isEditing) && (
+                        <ContentSdkText
+                          field={item.fields?.Remark}
+                          tag="span"
+                          className="customer-service__body--note"
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const SupportTwoBlocksWithoutCTA = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const icons = resolveIcons(fields).slice(0, 2);
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons w-full py-8 px-4 ${params?.styles || ''}`}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier}
+    >
+      <div className="cxa-service-support-component">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {icons.map((item, idx) => {
+            const cta = resolvePrimaryLink(item);
+            const hasLink = Boolean(cta?.value?.href);
+            const content = (
+              <div className="service-support__content">
+                {(item.fields?.Icon?.value?.src || isEditing) && item.fields?.Icon && (
+                  <div className="service-support__icon service-support__icon--ink">
+                    <ContentSdkImage
+                      field={item.fields.Icon}
+                      className="img-fluid mx-auto icon-img"
+                      {...getImageDimensions(item.fields.Icon, 40, 40)}
+                    />
+                  </div>
+                )}
+                {(item.fields?.Title?.value || isEditing) && (
+                  <ContentSdkText
+                    field={item.fields?.Title}
+                    tag="div"
+                    className="service-support__main-content"
+                  />
+                )}
+                {(item.fields?.Description?.value || isEditing) && item.fields?.Description && (
+                  <ContentSdkRichText
+                    field={item.fields.Description}
+                    className="service-support__sub-content"
+                  />
+                )}
+              </div>
+            );
+
+            return (
+              <div key={item.id || idx}>
+                {hasLink && cta ? (
+                  <ContentSdkLink field={cta} className="service-support">
+                    {content}
+                  </ContentSdkLink>
+                ) : (
+                  <div className="service-support">{content}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
 
 export const Default = (props: CommonIconsProps): JSX.Element => {
   const { fields, params, page } = props;

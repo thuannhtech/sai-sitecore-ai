@@ -1,0 +1,34 @@
+---
+ID: "17be6517-902b-440f-bc0e-7e60c3db185b"
+Parent: "b1b2c3d4-1009-4000-8000-000000000001"
+Template: "a1b2c3d4-1009-4000-8000-000000000002"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/support/Data/Icons/Support Icon Repair without CTA"
+SharedFields:
+- ID: "a1b2c3d4-1009-4000-8000-000000000010"
+  Hint: Icon
+  Value: |
+    <image mediaid="{C068D3DF-5F1A-4E3A-8F9B-3C36C8966051}" alt="repair-center-locatior" height="" width="" hspace="" vspace="" />
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261222T050000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "e1b26517-902b-440f-bc0e-7e60c3db185b"
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261222T050000Z
+    - ID: "a1b2c3d4-1009-4000-8000-000000000011"
+      Hint: Title
+      Value: Service Repair Center Locator
+    - ID: "a1b2c3d4-1009-4000-8000-000000000012"
+      Hint: Description
+      Value: Locate your nearest authorised Brother repairer.
+    - ID: "a1b2c3d4-1009-4000-8000-000000000013"
+      Hint: CTA 1
+      Value: |
+        <link text="" anchor="" linktype="internal" class="" title="" target="" querystring="" id="{5823F1B0-8CBB-4580-813C-DF19D678F3F1}" />

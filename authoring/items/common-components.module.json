@@ -50,6 +50,16 @@
         "allowedPushOperations": "CreateUpdateAndDelete"
       },
       {
+        "name": "common.variants.supporticons",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonSupportIcons",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
+        "name": "common.variants.faqsearch",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Presentation/Headless Variants/CommonFaqSearch",
+        "allowedPushOperations": "CreateUpdateAndDelete"
+      },
+      {
         "name": "common.branches",
         "path": "/sitecore/templates/Branches/Project/Common",
         "allowedPushOperations": "CreateUpdateAndDelete"

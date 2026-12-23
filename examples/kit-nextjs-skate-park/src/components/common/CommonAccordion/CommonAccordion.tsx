@@ -87,18 +87,16 @@ const AccordionList = ({
             type="button"
             aria-expanded={isOpen}
             onClick={() => onToggle(idx)}
-            className={`w-full flex items-center justify-between gap-6 p-6 text-left font-bold text-[18px] leading-6 text-[var(--common-color-title)] rounded-[12px] transition-colors cursor-pointer border-0 ${
-              isOpen
-                ? 'bg-[#DDDDDD]'
-                : 'bg-[var(--common-color-surface-alt)] hover:bg-[var(--common-color-surface)]'
-            }`}
+            className={`w-full flex items-center justify-between gap-6 p-6 text-left font-bold text-[18px] leading-6 text-[var(--common-color-title)] rounded-[12px] transition-colors cursor-pointer border-0 ${isOpen
+              ? 'bg-[#DDDDDD]'
+              : 'bg-[var(--common-color-surface-alt)] hover:bg-[var(--common-color-surface)]'
+              }`}
           >
             <ContentSdkText field={titleField} />
             <span
               aria-hidden="true"
-              className={`shrink-0 text-xl leading-none transition-transform duration-200 ${
-                isOpen ? 'rotate-180' : ''
-              }`}
+              className={`shrink-0 text-xl leading-none transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                }`}
             >
               ▾
             </span>
@@ -141,7 +139,7 @@ export const Standard = (props: CommonAccordionProps): JSX.Element => {
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
-      className={`common-accordion py-8 px-4 max-w-5xl mx-auto ${params?.styles || ''}`}
+      className={`common-accordion w-full py-8 px-4 ${params?.styles || ''}`}
       id={fields.HTMLID?.value || params?.RenderingIdentifier}
     >
       {(fields.Title?.value || isEditing) && (
@@ -200,7 +198,7 @@ export const SiteMap = (props: CommonAccordionProps): JSX.Element => {
   return (
     <SiteThemeWrapper
       siteName={page?.siteName}
-      className={`common-accordion common-accordion--sitemap py-8 px-4 max-w-5xl mx-auto ${params?.styles || ''}`}
+      className={`common-accordion common-accordion--sitemap w-full py-8 px-4 ${params?.styles || ''}`}
       id={fields.HTMLID?.value || params?.RenderingIdentifier}
     >
       {(fields.Title?.value || isEditing) && (

@@ -1,0 +1,135 @@
+---
+ID: "90033895-c68c-4cfe-bc02-e2ae4b877b05"
+Parent: "77b40563-711e-4cf9-a14b-329506d47604"
+Template: "d55534d3-b890-4dcf-a86f-5ac153273537"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/supplies"
+SharedFields:
+- ID: "1fce966b-b8dc-46f1-8ceb-6ff6816a88f0"
+  Hint: baseOgType
+  Value: article
+- ID: "24171bf1-c0e1-480e-be76-4c0a1876f916"
+  Hint: Page Design
+  Value: "{09AAE210-A567-4E16-B299-7C4E806D216C}"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "2c4d03ff-be9c-42ef-8ded-77ced0463333"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: supplies
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{B6C87CE4-59EA-4E24-ACAB-3583DAD5A88B}"
+              p:before="*"
+              s:id="{5F6BF7C9-C80C-4BBD-AD78-8DA749B35206}"
+              s:par="DynamicPlaceholderId=1&amp;EnabledPlaceholders=1%2C8%2C4%2C7%2C5%2C2&amp;SplitterSize=2&amp;Styles1=%7B3FF71ABF-03B6-4C25-B5DA-79DB8E62B893%7D&amp;Styles2=%7BA9B59D5D-8DE1-45CD-8277-53FD2F6BEB3C%7D&amp;Styles4=%7B27CFECCE-B208-4347-B48E-619FA0AD1662%7D%7C%7BA9B59D5D-8DE1-45CD-8277-53FD2F6BEB3C%7D%7C%7B6A7421D0-3F38-4698-B6CB-B8013715CEEB%7D%7C%7BD0DF38FE-9BF5-4E4C-8582-42DAE59EDC13%7D&amp;Styles5=%7BA9B59D5D-8DE1-45CD-8277-53FD2F6BEB3C%7D&amp;Styles7=%7BA9B59D5D-8DE1-45CD-8277-53FD2F6BEB3C%7D%7C%7BD0DF38FE-9BF5-4E4C-8582-42DAE59EDC13%7D&amp;Styles8=%7B3FF71ABF-03B6-4C25-B5DA-79DB8E62B893%7D%7C%7BD0DF38FE-9BF5-4E4C-8582-42DAE59EDC13%7D"
+              s:ph="/headless-main" />
+            <r
+              uid="{8C705ACE-E27D-4F90-A1B8-2DBDCBB4BB01}"
+              p:after="r[@uid='{B6C87CE4-59EA-4E24-ACAB-3583DAD5A88B}']"
+              s:ds="local:/Data/Banner"
+              s:id="{A1B2C3D4-2002-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3002-4000-8000-000000000011%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-1-1" />
+            <r
+              uid="{243B80FC-849E-4D5F-93FA-3E64A06027C4}"
+              p:after="r[@uid='{8C705ACE-E27D-4F90-A1B8-2DBDCBB4BB01}']"
+              s:id="{7A1D9A21-B8D7-42F9-9B0B-92ABF8D1974F}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;Styles=%7BA9B59D5D-8DE1-45CD-8277-53FD2F6BEB3C%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-8-1" />
+            <r
+              uid="{E22D12CF-6E34-4E87-9D97-140C1AEF6F9D}"
+              p:after="r[@uid='{243B80FC-849E-4D5F-93FA-3E64A06027C4}']"
+              s:ds="local:/Data/Browser Supplies Component"
+              s:id="{A1B2C3D4-2007-4000-8000-000000000002}"
+              s:par="FieldNames=%7BA1B2C3D4-3007-4000-8000-000000000012%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-8-1/container-1" />
+            <r
+              uid="{CBF0224D-2CD7-47FE-BFDB-FDB3A5CB3251}"
+              p:after="r[@uid='{E22D12CF-6E34-4E87-9D97-140C1AEF6F9D}']"
+              s:ds="local:/Data/Already Know What You Want"
+              s:id="{A1B2C3D4-2001-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3001-4000-8000-000000000039%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-4-1" />
+            <r
+              uid="{CE1CBF63-7949-44C9-9CA3-507B050C31D8}"
+              p:after="r[@uid='{CBF0224D-2CD7-47FE-BFDB-FDB3A5CB3251}']"
+              s:id="{15CABDFF-FFD9-48F4-826D-A4C3D7868D3A}"
+              s:par="DynamicPlaceholderId=1&amp;EnabledPlaceholders=1%2C2&amp;SplitterSize=2&amp;ColumnWidth1=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D%7C%7BC3767F66-03BE-4587-B22C-C0D28B45C319%7D&amp;ColumnWidth2=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D%7C%7BC3767F66-03BE-4587-B22C-C0D28B45C319%7D"
+              s:ph="/headless-main/row-7-1" />
+            <r
+              uid="{D79489D5-B23C-42AB-BEC4-FA7DFBECE4C7}"
+              p:after="r[@uid='{CE1CBF63-7949-44C9-9CA3-507B050C31D8}']"
+              s:ds="local:/Data/FaqSearch - Supply Model"
+              s:id="{76446662-80DB-4FD3-B953-5819E1ABEBA5}"
+              s:par="FieldNames=%7B039852D5-BEA4-4EA5-A012-B766F5BD3D12%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-7-1/column-1-1" />
+            <r
+              uid="{BF04946C-962F-4388-AF61-A4F8AAF462B9}"
+              p:after="r[@uid='{D79489D5-B23C-42AB-BEC4-FA7DFBECE4C7}']"
+              s:ds="local:/Data/FaqSearch - Product Model"
+              s:id="{76446662-80DB-4FD3-B953-5819E1ABEBA5}"
+              s:par="FieldNames=%7B039852D5-BEA4-4EA5-A012-B766F5BD3D12%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-7-1/column-2-1" />
+            <r
+              uid="{CF000C91-B921-4DAF-9C1D-FF8075FA98FD}"
+              p:after="r[@uid='{BF04946C-962F-4388-AF61-A4F8AAF462B9}']"
+              s:id="{15CABDFF-FFD9-48F4-826D-A4C3D7868D3A}"
+              s:par="DynamicPlaceholderId=1&amp;EnabledPlaceholders=1%2C2&amp;SplitterSize=2&amp;ColumnWidth1=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D%7C%7BF9251754-9679-4EE9-B883-64304F5AEAF9%7D&amp;ColumnWidth2=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D%7C%7B9D1DFE3B-81A8-4473-A799-E57FCE568AD2%7D"
+              s:ph="/headless-main/row-5-1" />
+            <r
+              uid="{8BC96197-E879-48E4-AFF8-54220C08B117}"
+              p:after="r[@uid='{CF000C91-B921-4DAF-9C1D-FF8075FA98FD}']"
+              s:ds="local:/Data/Promo - 1 Block - Why Brother Genuine Supplies"
+              s:id="{A1B2C3D4-2001-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3001-4000-8000-000000000037%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-5-1/column-1-1" />
+            <r
+              uid="{A4368EEA-7C6A-42AC-9F2F-D62CACF3A36E}"
+              p:after="r[@uid='{8BC96197-E879-48E4-AFF8-54220C08B117}']"
+              s:ds="local:/Data/Promo - 1 Block - Tapes and Labels"
+              s:id="{A1B2C3D4-2001-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3001-4000-8000-000000000036%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-5-1/column-2-1" />
+            <r
+              uid="{CF48A58F-A4D1-499F-8853-B07D06505075}"
+              p:after="r[@uid='{A4368EEA-7C6A-42AC-9F2F-D62CACF3A36E}']"
+              s:id="{15CABDFF-FFD9-48F4-826D-A4C3D7868D3A}"
+              s:par="DynamicPlaceholderId=1&amp;EnabledPlaceholders=1%2C2&amp;SplitterSize=2&amp;ColumnWidth1=%7B824C8D0B-5538-4E25-BAF2-82CF5E7D94FF%7D&amp;ColumnWidth2=%7BF2A11D85-8B09-40AC-B5D8-A9E1025F899D%7D"
+              s:ph="/headless-main/row-2-1" />
+            <r
+              uid="{8334D291-ECC4-4783-BC9E-97492221A724}"
+              p:after="r[@uid='{CF48A58F-A4D1-499F-8853-B07D06505075}']"
+              s:ds="local:/Data/Promo - 1 Block - Material Safety Data Sheets"
+              s:id="{A1B2C3D4-2001-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3001-4000-8000-000000000038%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-2-1/column-1-1" />
+            <r
+              uid="{D5A42CFE-D4F6-4A58-AB8F-BFE0B761BB7F}"
+              p:after="r[@uid='{8334D291-ECC4-4783-BC9E-97492221A724}']"
+              s:ds="local:/Data/Promo - 1 Block - Recycling"
+              s:id="{A1B2C3D4-2001-4000-8000-000000000002}"
+              s:par="GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames=%7BA1B2C3D4-3001-4000-8000-000000000038%7D&amp;DynamicPlaceholderId=1"
+              s:ph="/headless-main/row-2-1/column-2-1" />
+          </d>
+        </r>
+    - ID: "4e0720e9-9d50-4ddc-87cf-ecd65e8e94c8"
+      Hint: NavigationTitle
+      Value: Supplies and Accessories
+    - ID: "a4af5f0a-eb19-43ad-83ba-b8fc70e31e19"
+      Hint: Title
+      Value: Supplies and Accessories

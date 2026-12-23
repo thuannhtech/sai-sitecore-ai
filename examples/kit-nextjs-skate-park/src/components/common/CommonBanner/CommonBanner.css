@@ -10,6 +10,21 @@
   font-family: var(--common-font-sans);
 }
 
+.common-banner h1 {
+  font-family: var(--common-font-sans);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 47px;
+  color: var(--common-color-title, #212121);
+}
+
+@media screen and (max-width: 767px) {
+  .common-banner h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
 .common-banner .banner-img-container {
   position: relative;
 }

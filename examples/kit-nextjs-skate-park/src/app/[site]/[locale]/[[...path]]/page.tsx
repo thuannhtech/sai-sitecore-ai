@@ -263,12 +263,38 @@ export const generateMetadata = async ({ params }: PageProps) => {
 
   // The same call as for rendering the page. Should be cached by default react behavior
   const page = await client.getPage(pagePath, { site, locale });
+  const routeFields = page?.layout.sitecore.route?.fields as
+    | (RouteFields & Record<string, { value?: string | { src?: string } } | undefined>)
+    | undefined;
 
+  const getFieldText = (key: string): string | undefined => {
+    const val = routeFields?.[key]?.value;
+    return typeof val === "string" && val.trim() ? val.trim() : undefined;
+  };
+
+  const title =
+    getFieldText("baseMetadataTitle") ||
+    getFieldText("Title") ||
+    "Page";
+  const description = getFieldText("baseMetadataDescription");
+  const keywords = getFieldText("baseMetadataKeywords");
+  const author = getFieldText("baseMetadataAuthor");
+  const ogTitle = getFieldText("baseOgTitle") || title;
+  const ogDescription = getFieldText("baseOgDescription") || description;
+  const ogImageVal = routeFields?.baseOgImage?.value;
+  const ogImageSrc =
+    typeof ogImageVal === "object" && ogImageVal?.src ? ogImageVal.src : undefined;
 
   return {
-    title:
-      (
-        page?.layout.sitecore.route?.fields as RouteFields
-      )?.Title?.value?.toString() || "Page",
+    title,
+    ...(description ? { description } : {}),
+    ...(keywords ? { keywords } : {}),
+    ...(author ? { authors: [{ name: author }] } : {}),
+    openGraph: {
+      title: ogTitle,
+      ...(ogDescription ? { description: ogDescription } : {}),
+      ...(ogImageSrc ? { images: [{ url: ogImageSrc }] } : {}),
+      type: (getFieldText("baseOgType") as "website" | "article") || "website",
+    },
   };
 };
