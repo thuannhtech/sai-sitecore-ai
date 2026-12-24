@@ -626,3 +626,83 @@ export const Default = (props: CommonBannerProps): JSX.Element => {
 
   return <WithoutVideo {...props} />;
 };
+
+
+/**
+ * HKSTP Variant: Clean Hero Banner with anchor links & 3D spheres video
+ */
+export const HkstpHero = (props: CommonBannerProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h1');
+  const videoSrc = data.videoScript?.trim() || '/sites/hkstp/media/programmes/programmes.mp4';
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-banner common-banner--hkstp-hero ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier}
+    >
+      <div className="hkstp-hero-inner">
+        <div className="hkstp-hero-media">
+          {videoSrc && (
+            <video
+              className="hkstp-hero-video"
+              src={videoSrc}
+              playsInline
+              autoPlay
+              loop
+              muted
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        <div className="hkstp-hero-content">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-hero-title" />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText field={data.description} className="hkstp-hero-desc" />
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Split 50/50 Hero Banner (Title + Description left, full-bleed Image right)
+ */
+export const HkstpSplitHero = (props: CommonBannerProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h1');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-banner common-banner--hkstp-split-hero ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier}
+    >
+      <div className="hkstp-split-hero-inner">
+        <div className="hkstp-split-hero-content">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-split-hero-title" />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText field={data.description} className="hkstp-split-hero-desc" />
+          )}
+        </div>
+        <div className="hkstp-split-hero-media">
+          {(data.desktopImage?.value?.src || isEditing) && (
+            <ContentSdkImage field={data.desktopImage} className="hkstp-split-hero-img" />
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};

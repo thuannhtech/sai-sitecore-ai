@@ -1408,3 +1408,258 @@ export const Default = (props: CommonPromoProps): JSX.Element => {
 
   return <LeftOrRightImage {...props} />;
 };
+
+
+/**
+ * HKSTP Variant: 4-Card Programme Grid item (Title top, centered circular image, LEARN MORE + blue circle arrow)
+ */
+export const HkstpProgramCard = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-card ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-program-card">
+        <div className="hkstp-program-card-header">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-program-card-title" />
+          )}
+        </div>
+        <div className="hkstp-program-card-media">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="hkstp-program-card-img"
+          />
+        </div>
+        {showCta1 && cta1?.url && (
+          <div className="hkstp-program-card-footer">
+            <ContentSdkLink field={cta1.url} className="hkstp-circle-cta" />
+          </div>
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Dark Co-Incubation Intro block
+ */
+export const HkstpDarkIntro = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-dark ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-dark-intro">
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-dark-title" />
+        )}
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText field={data.description} className="hkstp-dark-desc" />
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Sticky Blue Ecosystem Sidebar
+ */
+export const HkstpEcosystemSidebar = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-sidebar ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-ecosystem-sidebar">
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-sidebar-title" />
+        )}
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText field={data.description} className="hkstp-sidebar-desc" />
+        )}
+        <ul className="hkstp-sidebar-stepper" aria-label="Ecosystem stages">
+          {['PROGRAMMES', 'FUNDING', 'MENTORSHIP', 'ALUMNI'].map((label, idx) => (
+            <li key={label} className={`hkstp-sidebar-step ${idx === 0 ? 'is-active' : ''}`}>
+              <span className="hkstp-sidebar-dot" aria-hidden="true" />
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Horizontal Ecosystem Feature Card (Text + circular CTA left, 500x500 image right)
+ */
+export const HkstpEcosystemCard = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-eco-card ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-eco-card">
+        <div className="hkstp-eco-card-text">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-eco-card-title" />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText field={data.description} className="hkstp-eco-card-desc" />
+          )}
+          {showCta1 && cta1?.url && (
+            <div className="hkstp-eco-card-cta-wrap">
+              <ContentSdkLink field={cta1.url} className="hkstp-circle-cta hkstp-circle-cta--inline" />
+            </div>
+          )}
+        </div>
+        <div className="hkstp-eco-card-media">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="hkstp-eco-card-img"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Overview Left Intro (White column)
+ */
+export const HkstpOverviewIntro = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-overview-intro ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-overview-left">
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-overview-title" />
+        )}
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText field={data.description} className="hkstp-overview-copy" />
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Overview Right Dark Card (#1c1c1c with benefits + criteria)
+ */
+export const HkstpOverviewDarkCard = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h4');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-overview-dark ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-overview-right">
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText field={data.description} className="hkstp-overview-dark-rich" />
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+
+/**
+ * HKSTP Variant: 50/50 Split Feature (Image left, Title + Description + Circle Arrow CTA right)
+ */
+const HkstpSplitFeatureBase = (props: CommonPromoProps, reverse: boolean): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--hkstp-split ${reverse ? 'common-promo--hkstp-split-reverse' : ''} ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-split-inner">
+        <div className="hkstp-split-media">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="hkstp-split-img"
+          />
+        </div>
+        <div className="hkstp-split-body">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText field={data.title} tag={data.titleTag} className="hkstp-split-title" />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText field={data.description} className="hkstp-split-desc" />
+          )}
+          {showCta1 && cta1?.url && (
+            <ContentSdkLink field={cta1.url} className="hkstp-split-cta" />
+          )}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const HkstpSplitFeature = (props: CommonPromoProps): JSX.Element =>
+  HkstpSplitFeatureBase(props, false);
+
+export const HkstpSplitFeatureReverse = (props: CommonPromoProps): JSX.Element =>
+  HkstpSplitFeatureBase(props, true);

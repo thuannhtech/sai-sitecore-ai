@@ -1,0 +1,760 @@
+.hkstp-incu-page {
+  font-family: var(--font-urbanist), 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #212121;
+  background-color: #ffffff;
+  padding-bottom: 64px;
+  overflow-x: clip;
+}
+
+.hkstp-incu-page *,
+.hkstp-incu-page *::before,
+.hkstp-incu-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Section 1: Hero Banner
+   ========================================================================== */
+.hkstp-incu-hero {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-hero-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.hkstp-incu-hero-content {
+  order: 1;
+  padding: 64px 56px 64px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hkstp-incu-hero-title {
+  font-size: 52px;
+  line-height: 1.12;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+
+.hkstp-incu-hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #333333;
+  margin: 0 0 18px;
+}
+
+.hkstp-incu-hero-desc:last-child {
+  margin-bottom: 0;
+}
+
+.hkstp-incu-hero-media {
+  order: 2;
+  overflow: hidden;
+  min-height: 440px;
+}
+
+.hkstp-incu-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Section 2: Programme Overview
+   ========================================================================== */
+.hkstp-incu-overview {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-overview-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.hkstp-incu-overview-left {
+  padding: 64px 56px 64px 72px;
+}
+
+.hkstp-incu-overview-title {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 24px;
+}
+
+.hkstp-incu-overview-copy {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #333333;
+  margin: 0;
+}
+
+.hkstp-incu-overview-right {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 56px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hkstp-incu-dark-heading {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+.hkstp-incu-benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hkstp-incu-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hkstp-incu-benefit-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.hkstp-incu-dark-divider {
+  height: 1px;
+  background-color: #333333;
+}
+
+.hkstp-incu-criteria {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.hkstp-incu-criteria a {
+  color: #f26522;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Section 3: Programme Offering
+   ========================================================================== */
+.hkstp-incu-offering {
+  background-color: #ffffff;
+  padding: 64px 0 80px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-offering-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.hkstp-incu-section-h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 32px;
+}
+
+.hkstp-incu-offering-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e5e5e5;
+  border-left: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-offer-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  background-color: #ffffff;
+}
+
+.hkstp-incu-offer-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-offer-title {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+}
+
+.hkstp-incu-offer-icon-wrap {
+  padding: 36px 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hkstp-incu-offer-icon-wrap img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.hkstp-incu-offer-body {
+  padding: 8px 24px 32px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #444444;
+}
+
+.hkstp-incu-offer-body p {
+  margin: 0;
+}
+
+.hkstp-incu-offer-body ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hkstp-incu-offering-mobile {
+  display: none;
+}
+
+/* ==========================================================================
+   Section 4: Application Flow
+   ========================================================================== */
+.hkstp-incu-flow {
+  background-color: #ffffff;
+  padding: 64px 0 80px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-flow-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.hkstp-incu-flow-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.hkstp-incu-flow-header .hkstp-incu-section-h2 {
+  margin-bottom: 0;
+}
+
+.hkstp-incu-flow-intro {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #333333;
+}
+
+.hkstp-incu-flow-intro p {
+  margin: 0 0 12px;
+}
+
+.hkstp-incu-flow-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.hkstp-incu-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background-color: #1c1c1c;
+  color: #ffffff;
+}
+
+.hkstp-incu-step-card {
+  padding: 40px 36px;
+  border-right: 1px solid #333333;
+  display: flex;
+  flex-direction: column;
+}
+
+.hkstp-incu-step-card:last-child {
+  border-right: none;
+}
+
+.hkstp-incu-step-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cccccc;
+  margin-bottom: 6px;
+}
+
+.hkstp-incu-step-num {
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.hkstp-incu-step-title {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.hkstp-incu-step-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d4d4d4;
+  margin: 0 0 28px;
+}
+
+.hkstp-incu-step-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.hkstp-incu-pill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #f26522;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 12px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.hkstp-incu-pill-btn:hover {
+  background-color: #d95416;
+}
+
+.hkstp-incu-pill-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #f26522;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Section 5: Frequently Asked Questions
+   ========================================================================== */
+.hkstp-incu-faq {
+  background-color: #ffffff;
+  padding: 64px 0 84px;
+}
+
+.hkstp-incu-faq-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.hkstp-incu-faq-heading {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 28px;
+}
+
+.hkstp-incu-faq-tab-bar {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+
+.hkstp-incu-faq-tab {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.hkstp-incu-faq-list {
+  border-left: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-faq-item {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-incu-faq-trigger {
+  width: 100%;
+  background-color: #ffffff;
+  border: none;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.hkstp-incu-faq-trigger h5 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #111111;
+}
+
+.hkstp-incu-faq-toggle {
+  color: #0055ff;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hkstp-incu-faq-answer {
+  padding: 0 24px 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #333333;
+}
+
+.hkstp-incu-faq-answer p {
+  margin: 0 0 12px;
+}
+
+.hkstp-incu-faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.hkstp-incu-faq-answer a {
+  color: #f26522;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Persistent Sticky Bottom Bar & Scroll To Top
+   ========================================================================== */
+.hkstp-incu-scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 72px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 45;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hkstp-incu-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 40;
+  border-top: 1px solid #333333;
+  gap: 16px;
+}
+
+.hkstp-incu-sticky-search {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  width: 220px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.hkstp-incu-sticky-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111111;
+  width: 100%;
+}
+
+.hkstp-incu-sticky-search button {
+  background: transparent;
+  border: none;
+  color: #333333;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+.hkstp-incu-sticky-breadcrumb {
+  font-size: 13px;
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hkstp-incu-sticky-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.hkstp-incu-sticky-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.hkstp-incu-sticky-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f26522;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 10px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.hkstp-incu-sticky-cta:hover {
+  background-color: #d95416;
+}
+
+/* ==========================================================================
+   Tablet & Mobile Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hkstp-incu-hero-content,
+  .hkstp-incu-overview-left {
+    padding: 48px 32px;
+  }
+
+  .hkstp-incu-offering-inner,
+  .hkstp-incu-flow-inner,
+  .hkstp-incu-faq-inner {
+    padding: 0 32px;
+  }
+
+  .hkstp-incu-offering-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hkstp-incu-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hkstp-incu-hero-media {
+    order: 1;
+    min-height: 240px;
+  }
+
+  .hkstp-incu-hero-content {
+    order: 2;
+    padding: 28px 20px 36px;
+  }
+
+  .hkstp-incu-hero-title {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .hkstp-incu-overview-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hkstp-incu-overview-left {
+    padding: 36px 20px;
+  }
+
+  .hkstp-incu-overview-title {
+    font-size: 30px;
+  }
+
+  .hkstp-incu-overview-right {
+    padding: 36px 20px;
+  }
+
+  .hkstp-incu-offering {
+    padding: 44px 0 56px;
+  }
+
+  .hkstp-incu-offering-inner,
+  .hkstp-incu-flow-inner,
+  .hkstp-incu-faq-inner {
+    padding: 0 20px;
+  }
+
+  .hkstp-incu-section-h2,
+  .hkstp-incu-faq-heading {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .hkstp-incu-offering-grid {
+    display: none;
+  }
+
+  .hkstp-incu-offering-mobile {
+    display: block;
+  }
+
+  .hkstp-incu-offer-mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .hkstp-incu-offer-mobile-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  .hkstp-incu-carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .hkstp-incu-carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #e5e5e5;
+    background-color: #f5f5f5;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hkstp-incu-carousel-btn--dark {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border-color: #1c1c1c;
+  }
+
+  .hkstp-incu-flow {
+    padding: 44px 0 56px;
+  }
+
+  .hkstp-incu-flow-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hkstp-incu-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hkstp-incu-step-card {
+    border-right: none;
+    border-bottom: 1px solid #333333;
+    padding: 32px 20px;
+  }
+
+  .hkstp-incu-step-card:last-child {
+    border-bottom: none;
+  }
+
+  .hkstp-incu-faq {
+    padding: 44px 0 56px;
+  }
+
+  .hkstp-incu-faq-trigger {
+    padding: 18px 16px;
+  }
+
+  .hkstp-incu-faq-answer {
+    padding: 0 16px 20px;
+  }
+
+  .hkstp-incu-sticky-bar {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .hkstp-incu-sticky-search {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .hkstp-incu-sticky-breadcrumb {
+    display: none;
+  }
+
+  .hkstp-incu-sticky-cta {
+    padding: 10px 14px;
+  }
+}

@@ -24,6 +24,9 @@ import * as SkateCartSummary from 'src/components/SkateCart/SkateCartSummary';
 import * as SkateCartItemList from 'src/components/SkateCart/SkateCartItemList';
 import * as SkateCart from 'src/components/SkateCart/SkateCart';
 import * as SkateAddToCartButton from 'src/components/SkateCart/SkateAddToCartButton';
+import * as StartupsUpskillPage from 'src/components/sites/hkstp/startups-upskill-programme/StartupsUpskillPage';
+import * as ProgrammesPage from 'src/components/sites/hkstp/programmes/ProgrammesPage';
+import * as IncubationProgrammePage from 'src/components/sites/hkstp/incubation-programme/IncubationProgrammePage';
 import * as SitecorePreviewSearch from 'src/components/SitecorePreviewSearch/SitecorePreviewSearch';
 import * as SitecoreSearchResults from 'src/components/search/SitecoreSearchResults';
 import * as ProductList from 'src/components/ProductList/ProductList';
@@ -37,7 +40,9 @@ import * as Menu from 'src/components/Menu/Menu';
 import * as HomePagePersonalizedForYou from 'src/components/HomePagePersonalizedForYou/HomePagePersonalizedForYou';
 import * as CustomSitecoreForm from 'src/components/forms/CustomSitecoreForm';
 import * as BasicForm from 'src/components/forms/BasicForm';
+import * as HkstpOfferingClient from 'src/components/common/CommonIcons/HkstpOfferingClient';
 import * as CommonFaqSearch from 'src/components/common/CommonFaqSearch/CommonFaqSearch';
+import * as CommonComparisonTable from 'src/components/common/CommonComparisonTable/CommonComparisonTable';
 import * as CommonBrowserCategory from 'src/components/common/CommonBrowserCategory/CommonBrowserCategory';
 import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
 import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
@@ -75,6 +80,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SkateCartItemList', { ...SkateCartItemList }],
   ['SkateCart', { ...SkateCart }],
   ['SkateAddToCartButton', { ...SkateAddToCartButton }],
+  ['StartupsUpskillPage', { ...StartupsUpskillPage }],
+  ['ProgrammesPage', { ...ProgrammesPage }],
+  ['IncubationProgrammePage', { ...IncubationProgrammePage }],
   ['SitecorePreviewSearch', { ...SitecorePreviewSearch }],
   ['SitecoreSearchResults', { ...SitecoreSearchResults }],
   ['ProductList', { ...ProductList }],
@@ -88,7 +96,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HomePagePersonalizedForYou', { ...HomePagePersonalizedForYou }],
   ['CustomSitecoreForm', { ...CustomSitecoreForm }],
   ['BasicForm', { ...BasicForm }],
+  ['HkstpOfferingClient', { ...HkstpOfferingClient }],
   ['CommonFaqSearch', { ...CommonFaqSearch }],
+  ['CommonComparisonTable', { ...CommonComparisonTable }],
   ['CommonBrowserCategory', { ...CommonBrowserCategory }],
   ['CommonBannerCarousel', { ...CommonBannerCarousel }],
   ['CommonBanner', { ...CommonBanner }],

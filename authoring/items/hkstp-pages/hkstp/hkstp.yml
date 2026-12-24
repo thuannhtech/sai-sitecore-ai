@@ -1,0 +1,42 @@
+﻿---
+ID: "66c7b765-a34a-4555-b022-6d935f781d61"
+Parent: "77b40563-711e-4cf9-a14b-329506d47604"
+Template: "d55534d3-b890-4dcf-a86f-5ac153273537"
+Path: "/sitecore/content/sai-sitecore/sai-sitecore/Home/hkstp"
+SharedFields:
+- ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
+  Hint: __Thumbnail
+  Value: |
+    <image mediaid="{D2CE3907-9B06-4579-98E9-8801FA492405}" />
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261223T064902Z
+    - ID: "4e0720e9-9d50-4ddc-87cf-ecd65e8e94c8"
+      Hint: NavigationTitle
+      Value: HKSTP
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\quang.le@concentrix.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\quang.le@concentrix.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "33290c8d-7c0e-4b2f-adee-e15898bbdc60"
+    - ID: "a4af5f0a-eb19-43ad-83ba-b8fc70e31e19"
+      Hint: Title
+      Value: HKSTP
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\quang.le@concentrix.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261223T064903Z

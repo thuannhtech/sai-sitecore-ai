@@ -1,0 +1,532 @@
+.hkstp-upskill-page {
+  font-family: var(--font-urbanist), 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #212121;
+  background-color: #ffffff;
+  padding-bottom: 64px;
+  overflow-x: clip;
+}
+
+.hkstp-upskill-page *,
+.hkstp-upskill-page *::before,
+.hkstp-upskill-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Hero Banner
+   ========================================================================== */
+.hkstp-upskill-hero {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-upskill-hero-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.hkstp-upskill-hero-content {
+  order: 1;
+  padding: 64px 48px 64px 72px;
+}
+
+.hkstp-upskill-hero-title {
+  font-size: 52px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+
+.hkstp-upskill-hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #333333;
+  margin: 0 0 18px;
+}
+
+.hkstp-upskill-anchors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hkstp-upskill-anchor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.hkstp-upskill-anchor-link:hover {
+  color: #0055ff;
+}
+
+.hkstp-upskill-anchor-num {
+  color: #0055ff;
+  font-weight: 700;
+  min-width: 24px;
+}
+
+.hkstp-upskill-anchor-icon {
+  color: #0055ff;
+}
+
+.hkstp-upskill-hero-media {
+  order: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 48px 32px 16px;
+}
+
+.hkstp-upskill-hero-media img {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   50/50 Split Sections (Upskill Mastery, Power Pitch, Action-Oriented Practice)
+   ========================================================================== */
+.hkstp-upskill-split {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-upskill-split-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.hkstp-upskill-split-media {
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.hkstp-upskill-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hkstp-upskill-split-body {
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hkstp-upskill-h3 {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 24px;
+}
+
+.hkstp-upskill-copy {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #333333;
+  margin: 0 0 24px;
+}
+
+.hkstp-upskill-sublinks {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hkstp-upskill-sublinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hkstp-upskill-sublinks a:hover {
+  color: #0055ff;
+}
+
+.hkstp-upskill-num {
+  color: #0055ff;
+  font-weight: 700;
+  min-width: 24px;
+}
+
+.hkstp-upskill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+.hkstp-upskill-circle-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #0055ff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hkstp-upskill-cta:hover .hkstp-upskill-circle-arrow {
+  background-color: #0044cc;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Support Network (4x2 Mentor Grid)
+   ========================================================================== */
+.hkstp-upskill-mentors {
+  background-color: #ffffff;
+  padding: 72px 0 80px;
+}
+
+.hkstp-upskill-mentors-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.hkstp-upskill-section-heading {
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 36px;
+}
+
+.hkstp-upskill-mentors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e5e5e5;
+  border-left: 1px solid #e5e5e5;
+}
+
+.hkstp-upskill-mentor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 24px;
+  border-right: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  background-color: #ffffff;
+}
+
+.hkstp-upskill-mentor-avatar {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background-color: #f5f5f5;
+}
+
+.hkstp-upskill-mentor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hkstp-upskill-mentor-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2024 Cohort Startups (Logo Marquee)
+   ========================================================================== */
+.hkstp-upskill-cohort {
+  background-color: #ffffff;
+  padding: 24px 0 72px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.hkstp-upskill-cohort-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.hkstp-upskill-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.hkstp-upskill-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: max-content;
+  animation: hkstpUpskillMarquee 36s linear infinite;
+}
+
+.hkstp-upskill-marquee-wrap:hover .hkstp-upskill-marquee-track {
+  animation-play-state: paused;
+}
+
+.hkstp-upskill-logo-item {
+  flex: 0 0 auto;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hkstp-upskill-logo-item img {
+  max-height: 88px;
+  max-width: 190px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes hkstpUpskillMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Persistent Sticky Bottom Bar & Scroll To Top
+   ========================================================================== */
+.hkstp-upskill-scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 72px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 45;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hkstp-upskill-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 40;
+  border-top: 1px solid #333333;
+  gap: 16px;
+}
+
+.hkstp-upskill-sticky-search {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  width: 220px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.hkstp-upskill-sticky-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111111;
+  width: 100%;
+}
+
+.hkstp-upskill-sticky-search button {
+  background: transparent;
+  border: none;
+  color: #333333;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+.hkstp-upskill-sticky-breadcrumb {
+  font-size: 13px;
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hkstp-upskill-sticky-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.hkstp-upskill-sticky-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.hkstp-upskill-sticky-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0055ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 10px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.hkstp-upskill-sticky-cta:hover {
+  background-color: #0044cc;
+}
+
+/* ==========================================================================
+   Tablet & Mobile Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hkstp-upskill-hero-content,
+  .hkstp-upskill-split-body {
+    padding: 40px 32px;
+  }
+
+  .hkstp-upskill-mentors-inner,
+  .hkstp-upskill-cohort-header {
+    padding: 0 32px;
+  }
+
+  .hkstp-upskill-mentors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hkstp-upskill-hero-inner,
+  .hkstp-upskill-split-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hkstp-upskill-hero-media {
+    order: 1;
+    padding: 24px 20px 0;
+  }
+
+  .hkstp-upskill-hero-content {
+    order: 2;
+    padding: 24px 20px 36px;
+  }
+
+  .hkstp-upskill-hero-title {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .hkstp-upskill-split--reverse .hkstp-upskill-split-media {
+    order: 1;
+  }
+
+  .hkstp-upskill-split--reverse .hkstp-upskill-split-body {
+    order: 2;
+  }
+
+  .hkstp-upskill-split-media {
+    min-height: 240px;
+  }
+
+  .hkstp-upskill-split-body {
+    padding: 28px 20px 36px;
+  }
+
+  .hkstp-upskill-h3,
+  .hkstp-upskill-section-heading {
+    font-size: 28px;
+  }
+
+  .hkstp-upskill-mentors {
+    padding: 44px 0 56px;
+  }
+
+  .hkstp-upskill-mentors-inner,
+  .hkstp-upskill-cohort-header {
+    padding: 0 20px;
+  }
+
+  .hkstp-upskill-mentor-card {
+    padding: 24px 12px;
+  }
+
+  .hkstp-upskill-mentor-avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hkstp-upskill-sticky-bar {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .hkstp-upskill-sticky-search {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .hkstp-upskill-sticky-breadcrumb {
+    display: none;
+  }
+
+  .hkstp-upskill-sticky-cta {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}

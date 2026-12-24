@@ -27,3 +27,108 @@
 .common-accordion .accordion-button:hover {
   background-color: #e4e4e4;
 }
+
+/* ==========================================================================
+   HKSTP Variant: HkstpFaqAccordion
+   ========================================================================== */
+.common-accordion--hkstp-faq {
+  background-color: #ffffff;
+  padding: 64px 0 84px;
+  font-family: 'Urbanist', var(--common-font-sans), sans-serif;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-heading {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 28px;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-tab-bar {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 14px 24px;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-tab {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-list {
+  border-left: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-item {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-trigger {
+  width: 100%;
+  background-color: #ffffff;
+  border: none;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-trigger h5 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #111111;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-toggle {
+  color: #0055ff;
+  font-size: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-answer {
+  padding: 0 24px 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #333333;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-answer p {
+  margin: 0 0 12px;
+}
+
+.common-accordion--hkstp-faq .hkstp-faq-answer a {
+  color: #f26522;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .common-accordion--hkstp-faq {
+    padding: 44px 0 56px;
+  }
+
+  .common-accordion--hkstp-faq .hkstp-faq-inner {
+    padding: 0 20px;
+  }
+
+  .common-accordion--hkstp-faq .hkstp-faq-heading {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+}

@@ -241,3 +241,59 @@ export const Default = (props: CommonAccordionProps): JSX.Element => {
 
   return <Standard {...props} />;
 };
+
+/**
+ * HKSTP Variant: Dark Tab Bar + FAQ Accordion (Q1 expanded by default)
+ */
+export const HkstpFaqAccordion = (props: CommonAccordionProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  const allItems = fields ? resolveAccordionItems(fields) : [];
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
+
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const tabLabel = fields.MoreInfo?.value || 'HKSTP INCUBATION PROGRAMME';
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-accordion common-accordion--hkstp-faq ${params?.styles || ''}`.trim()}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier}
+    >
+      <div className="hkstp-faq-inner">
+        {(fields.Title?.value || isEditing) && (
+          <ContentSdkText field={fields.Title} tag="h3" className="hkstp-faq-heading" />
+        )}
+        <div className="hkstp-faq-tab-bar">
+          <span className="hkstp-faq-tab">{tabLabel}</span>
+        </div>
+        <div className="hkstp-faq-list">
+          {allItems.map((item, idx) => {
+            const isOpen = openIdx === idx;
+            return (
+              <div key={item.id || idx} className="hkstp-faq-item">
+                <button
+                  type="button"
+                  className="hkstp-faq-trigger"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                >
+                  <ContentSdkText field={item.fields?.Title} tag="h5" />
+                  <span className="hkstp-faq-toggle" aria-hidden="true">
+                    {isOpen ? '−' : '+'}
+                  </span>
+                </button>
+                {isOpen && item.fields?.Description && (
+                  <div className="hkstp-faq-answer">
+                    <ContentSdkRichText field={item.fields.Description} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};

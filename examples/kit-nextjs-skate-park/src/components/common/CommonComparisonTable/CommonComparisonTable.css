@@ -1,0 +1,198 @@
+/*
+ * CommonComparisonTable component styles
+ * Multi-column programme comparison matrix & mobile accordion
+ */
+
+.common-comparison-table {
+  font-family: 'Urbanist', var(--common-font-sans), sans-serif;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px 84px;
+  box-sizing: border-box;
+}
+
+.common-comparison-table .comparison-table-heading {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 32px;
+}
+
+.common-comparison-table .comparison-table-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e5e5e5;
+  border-left: 1px solid #e5e5e5;
+}
+
+.common-comparison-table .comparison-col-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-right: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.common-comparison-table .comparison-col-header {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 20px 24px;
+}
+
+.common-comparison-table .comparison-col-title {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.common-comparison-table .comparison-col-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.common-comparison-table .comparison-col-desc {
+  padding: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333333;
+  border-bottom: 1px solid #e5e5e5;
+  flex: 1 1 auto;
+}
+
+.common-comparison-table .comparison-col-desc p {
+  margin: 0;
+}
+
+.common-comparison-table .comparison-col-metric {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.common-comparison-table .comparison-col-metric:last-child {
+  border-bottom: none;
+}
+
+.common-comparison-table .comparison-metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666666;
+  margin-bottom: 8px;
+}
+
+.common-comparison-table .comparison-metric-value {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #111111;
+}
+
+.common-comparison-table .comparison-metric-value p {
+  margin: 0 0 6px;
+}
+
+.common-comparison-table .comparison-metric-value p:last-child {
+  margin-bottom: 0;
+}
+
+.common-comparison-table .comparison-metric-value strong,
+.common-comparison-table .comparison-metric-value span[style*='0055ff'],
+.common-comparison-table .comparison-metric-value .hkstp-blue {
+  color: #0055ff;
+}
+
+.common-comparison-table .comparison-col-footer {
+  margin-top: auto;
+}
+
+.common-comparison-table .comparison-col-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #0055ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 16px 20px;
+  transition: background-color 0.2s ease;
+}
+
+.common-comparison-table .comparison-col-cta:hover {
+  background-color: #0044cc;
+}
+
+.common-comparison-table .comparison-col-cta::before {
+  content: '→';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #0055ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.common-comparison-table .comparison-mobile-accordion {
+  display: none;
+}
+
+@media screen and (max-width: 1024px) {
+  .common-comparison-table .comparison-table-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .common-comparison-table {
+    padding: 44px 20px 56px;
+  }
+
+  .common-comparison-table .comparison-table-heading {
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+
+  .common-comparison-table .comparison-table-grid {
+    display: none;
+  }
+
+  .common-comparison-table .comparison-mobile-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .common-comparison-table .comparison-accordion-item {
+    border: 1px solid #e5e5e5;
+  }
+
+  .common-comparison-table .comparison-accordion-trigger {
+    width: 100%;
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .common-comparison-table .comparison-accordion-panel {
+    background-color: #ffffff;
+  }
+}

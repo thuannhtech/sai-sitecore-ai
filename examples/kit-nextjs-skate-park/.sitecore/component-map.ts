@@ -30,6 +30,9 @@ import * as SkateCartSummary from 'src/components/SkateCart/SkateCartSummary';
 import * as SkateCartItemList from 'src/components/SkateCart/SkateCartItemList';
 import * as SkateCart from 'src/components/SkateCart/SkateCart';
 import * as SkateAddToCartButton from 'src/components/SkateCart/SkateAddToCartButton';
+import * as StartupsUpskillPage from 'src/components/sites/hkstp/startups-upskill-programme/StartupsUpskillPage';
+import * as ProgrammesPage from 'src/components/sites/hkstp/programmes/ProgrammesPage';
+import * as IncubationProgrammePage from 'src/components/sites/hkstp/incubation-programme/IncubationProgrammePage';
 import * as SitecorePreviewSearch from 'src/components/SitecorePreviewSearch/SitecorePreviewSearch';
 import * as SitecoreSearchResults from 'src/components/search/SitecoreSearchResults';
 import * as RowSplitter from 'src/components/row-splitter/RowSplitter';
@@ -65,8 +68,10 @@ import * as ContentBlock from 'src/components/content-block/ContentBlock';
 import * as Container from 'src/components/container/Container';
 import * as CommonSupportIcons from 'src/components/common/CommonSupportIcons/CommonSupportIcons';
 import * as CommonPromo from 'src/components/common/CommonPromo/CommonPromo';
+import * as HkstpOfferingClient from 'src/components/common/CommonIcons/HkstpOfferingClient';
 import * as CommonIcons from 'src/components/common/CommonIcons/CommonIcons';
 import * as CommonFaqSearch from 'src/components/common/CommonFaqSearch/CommonFaqSearch';
+import * as CommonComparisonTable from 'src/components/common/CommonComparisonTable/CommonComparisonTable';
 import * as CommonBrowserCategory from 'src/components/common/CommonBrowserCategory/CommonBrowserCategory';
 import * as CommonBannerCarousel from 'src/components/common/CommonBannerCarousel/CommonBannerCarousel';
 import * as CommonBanner from 'src/components/common/CommonBanner/CommonBanner';
@@ -116,6 +121,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SkateCartItemList', { ...SkateCartItemList, componentType: 'client' }],
   ['SkateCart', { ...SkateCart, componentType: 'client' }],
   ['SkateAddToCartButton', { ...SkateAddToCartButton, componentType: 'client' }],
+  ['StartupsUpskillPage', { ...StartupsUpskillPage, componentType: 'client' }],
+  ['ProgrammesPage', { ...ProgrammesPage, componentType: 'client' }],
+  ['IncubationProgrammePage', { ...IncubationProgrammePage, componentType: 'client' }],
   ['SitecorePreviewSearch', { ...SitecorePreviewSearch, componentType: 'client' }],
   ['SitecoreSearchResults', { ...SitecoreSearchResults, componentType: 'client' }],
   ['RowSplitter', { ...RowSplitter }],
@@ -149,8 +157,10 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Container', { ...Container }],
   ['CommonSupportIcons', { ...CommonSupportIcons }],
   ['CommonPromo', { ...CommonPromo }],
+  ['HkstpOfferingClient', { ...HkstpOfferingClient, componentType: 'client' }],
   ['CommonIcons', { ...CommonIcons }],
   ['CommonFaqSearch', { ...CommonFaqSearch, componentType: 'client' }],
+  ['CommonComparisonTable', { ...CommonComparisonTable, componentType: 'client' }],
   ['CommonBrowserCategory', { ...CommonBrowserCategory, componentType: 'client' }],
   ['CommonBannerCarousel', { ...CommonBannerCarousel, componentType: 'client' }],
   ['CommonBanner', { ...CommonBanner, componentType: 'client' }],

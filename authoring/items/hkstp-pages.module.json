@@ -1,0 +1,21 @@
+{
+  "$schema": "../../.sitecore/schemas/ModuleFile.schema.json",
+  "namespace": "HKSTP.Pages",
+  "items": {
+    "path": "hkstp-pages",
+    "includes": [
+      {
+        "name": "hkstp",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/hkstp",
+        "scope": "singleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "programmes",
+        "path": "/sitecore/content/sai-sitecore/sai-sitecore/Home/hkstp/programmes",
+        "scope": "singleItem",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

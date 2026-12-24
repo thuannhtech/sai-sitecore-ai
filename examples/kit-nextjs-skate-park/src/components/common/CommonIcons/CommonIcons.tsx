@@ -1,4 +1,5 @@
 import React, { JSX } from 'react';
+import { HkstpOfferingCardsView, OfferingCardData } from './HkstpOfferingClient';
 import {
   Field,
   ImageField,
@@ -444,4 +445,262 @@ export const Default = (props: CommonIconsProps): JSX.Element => {
   if (sxaStyles.includes('block-5-icons')) return <FiveBlocks {...props} />;
 
   return <FourBlocks {...props} />;
+};
+
+
+/**
+ * HKSTP Variant: Co-Incubation Partners 3x2 (Desktop) / 2x3 (Mobile) Grid
+ */
+export const HkstpPartnerGrid = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const items = resolveIcons(fields);
+  const headingText = fields.Title?.value || 'Our Co-Incubation Partners:';
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons common-icons--hkstp-partners ${params?.styles || ''}`.trim()}
+      id={params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-partners-inner">
+        <p className="hkstp-partners-heading">{headingText}</p>
+        <div className="hkstp-partners-grid">
+          {items.map((item, idx) => {
+            const partnerFields = item.fields as {
+              Icon?: ImageField;
+              Image?: ImageField;
+              Title?: Field<string>;
+              CTAURL?: LinkField;
+            };
+            const imgField = partnerFields?.Icon?.value?.src
+              ? partnerFields.Icon
+              : partnerFields?.Image;
+            const imgSrc = imgField?.value?.src;
+            const label = partnerFields?.Title?.value || '';
+            const altText =
+              (typeof imgField?.value?.alt === 'string' && imgField.value.alt) || label || 'Partner logo';
+            const cta = partnerFields?.CTAURL;
+            const hasLink = Boolean(cta?.value?.href);
+
+            const cardBody = (
+              <>
+                <div className="hkstp-partner-circle">
+                  {imgSrc && <img src={imgSrc} alt={altText} loading="lazy" />}
+                </div>
+                {label && <p className="hkstp-partner-label">{label}</p>}
+              </>
+            );
+
+            return hasLink && cta ? (
+              <ContentSdkLink key={item.id || idx} field={cta} className="hkstp-partner-card">
+                {cardBody}
+              </ContentSdkLink>
+            ) : (
+              <div className="hkstp-partner-card" key={item.id || idx}>
+                {cardBody}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Programme Offering 4-Column Grid (Desktop) / Carousel (Mobile)
+ */
+export const HkstpOfferingGrid = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const items = resolveIcons(fields);
+  const titleText = fields.Title?.value || 'Programme Offering';
+  const cards: OfferingCardData[] = items.map((item, idx) => {
+    const f = item.fields as {
+      Title?: Field<string>;
+      Icon?: ImageField;
+      Image?: ImageField;
+      Description?: RichTextField;
+    };
+    const imgField = f?.Icon?.value?.src ? f.Icon : f?.Image;
+    const imgSrc = imgField?.value?.src;
+    const altText =
+      (typeof imgField?.value?.alt === 'string' && imgField.value.alt) || f?.Title?.value || 'Offering icon';
+    return {
+      id: item.id || String(idx),
+      title: f?.Title?.value || '',
+      imgSrc,
+      altText,
+      description: f?.Description,
+    };
+  });
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons common-icons--hkstp-offering ${params?.styles || ''}`.trim()}
+      id={params?.RenderingIdentifier || undefined}
+    >
+      <HkstpOfferingCardsView titleText={titleText} cards={cards} />
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: Application Flow (Header + 3 Dark Step Cards with Orange Pill CTAs)
+ */
+export const HkstpApplicationFlow = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const items = resolveIcons(fields);
+  const titleText = fields.Title?.value || 'Application Flow';
+  const introField = (fields as { Description?: RichTextField }).Description;
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons common-icons--hkstp-flow ${params?.styles || ''}`.trim()}
+      id={params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-flow-inner">
+        <div className="hkstp-flow-header">
+          <h2 className="hkstp-flow-heading">{titleText}</h2>
+          {introField && <ContentSdkRichText field={introField} className="hkstp-flow-intro" />}
+        </div>
+
+        <div className="hkstp-flow-steps-grid">
+          {items.map((item, idx) => {
+            const f = item.fields as {
+              Title?: Field<string>;
+              Description?: RichTextField;
+              CTAURL?: LinkField;
+              CTA2URL?: LinkField;
+            };
+            const stepNum = String(idx + 1).padStart(2, '0');
+            return (
+              <article key={item.id || idx} className="hkstp-flow-step-card">
+                <span className="hkstp-flow-step-label">Step</span>
+                <div className="hkstp-flow-step-num">{stepNum}</div>
+                <h4 className="hkstp-flow-step-title">{f?.Title?.value || ''}</h4>
+                {f?.Description && (
+                  <ContentSdkRichText field={f.Description} className="hkstp-flow-step-desc" />
+                )}
+                {(f?.CTAURL?.value?.href || f?.CTA2URL?.value?.href) && (
+                  <div className="hkstp-flow-step-actions">
+                    {f?.CTAURL?.value?.href && (
+                      <ContentSdkLink field={f.CTAURL} className="hkstp-flow-pill-btn" />
+                    )}
+                    {f?.CTA2URL?.value?.href && (
+                      <ContentSdkLink field={f.CTA2URL} className="hkstp-flow-pill-btn" />
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+
+/**
+ * HKSTP Variant: Support Network 4x2 (Desktop) / 2x4 (Mobile) Mentor Grid
+ */
+export const HkstpMentorGrid = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const items = resolveIcons(fields);
+  const titleText = fields.Title?.value || 'Support Network';
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons common-icons--hkstp-mentors ${params?.styles || ''}`.trim()}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-mentors-inner">
+        <h3 className="hkstp-mentors-heading">{titleText}</h3>
+        <div className="hkstp-mentors-grid">
+          {items.map((item, idx) => {
+            const f = item.fields as {
+              Title?: Field<string>;
+              Icon?: ImageField;
+              Image?: ImageField;
+            };
+            const imgField = f?.Icon?.value?.src ? f.Icon : f?.Image;
+            const imgSrc = imgField?.value?.src;
+            const name = f?.Title?.value || '';
+            const altText =
+              (typeof imgField?.value?.alt === 'string' && imgField.value.alt) || name || 'Mentor';
+
+            return (
+              <article key={item.id || idx} className="hkstp-mentor-card">
+                <div className="hkstp-mentor-avatar">
+                  {imgSrc && <img src={imgSrc} alt={altText} loading="lazy" />}
+                </div>
+                {name && <p className="hkstp-mentor-name">{name}</p>}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
+ * HKSTP Variant: 2024 Cohort Startups Logo Marquee
+ */
+export const HkstpLogoMarquee = (props: CommonIconsProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const items = resolveIcons(fields);
+  const titleText = fields.Title?.value || '2024 Cohort Startups';
+  const doubled = [...items, ...items];
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-icons common-icons--hkstp-marquee ${params?.styles || ''}`.trim()}
+      id={fields.HTMLID?.value || params?.RenderingIdentifier || undefined}
+    >
+      <div className="hkstp-marquee-header">
+        <h3 className="hkstp-mentors-heading">{titleText}</h3>
+      </div>
+      <div className="hkstp-marquee-wrap">
+        <div className="hkstp-marquee-track">
+          {doubled.map((item, idx) => {
+            const f = item.fields as {
+              Title?: Field<string>;
+              Icon?: ImageField;
+              Image?: ImageField;
+            };
+            const imgField = f?.Icon?.value?.src ? f.Icon : f?.Image;
+            const imgSrc = imgField?.value?.src;
+            const altText =
+              (typeof imgField?.value?.alt === 'string' && imgField.value.alt) || f?.Title?.value || 'Startup';
+
+            return (
+              <div key={`${item.id || idx}-${idx}`} className="hkstp-marquee-logo">
+                {imgSrc && <img src={imgSrc} alt={altText} loading="lazy" />}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
 };
