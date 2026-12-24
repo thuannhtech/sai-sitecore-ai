@@ -46,6 +46,7 @@ export const LanguageSwitcher: React.FC = () => {
           onChange={handleLanguageChange}
         >
           <option value="en">English</option>
+          <option value="zh-HK">Chinese</option>
           <option value="ja-JP">Japanese</option>
           <option value="vi-VN">Vietnamese</option>
           <option value="es-MX">Spanish (Mexico)</option>

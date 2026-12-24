@@ -88,7 +88,7 @@ export const cartService = {
 
     return await Cart.Get({ accessToken });
   },
- createFormattedCart: async (accessToken: string) => {
+  createFormattedCart: async (accessToken: string) => {
     const adminAccessToken = await getAdminAccessToken();
     const incrementor = await Incrementors.Get(ORDER_INCREMENTOR_ID, {
       accessToken: adminAccessToken,
@@ -115,7 +115,8 @@ export const cartService = {
       const accessToken = await cartService.getAccessTokenFromCookies();
 
       if (!accessToken) {
-        throw new Error('Missing OrderCloud access token');
+        return;
+        //throw new Error('Missing OrderCloud access token');
       }
 
       try {
