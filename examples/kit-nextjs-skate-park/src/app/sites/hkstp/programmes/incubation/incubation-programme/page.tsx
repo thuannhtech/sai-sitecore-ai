@@ -1,13 +1,5 @@
 import type { Metadata } from 'next';
-import { Urbanist } from 'next/font/google';
 import IncubationProgrammePage from '../../../../../../components/sites/hkstp/incubation-programme/IncubationProgrammePage';
-
-const urbanist = Urbanist({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-urbanist',
-});
 
 export const metadata: Metadata = {
   title: 'Incubation Programme | Tech Startup Support & Funding | HKSTP',
@@ -36,9 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function HkstpIncubationProgrammeRoute() {
-  return (
-    <div className={urbanist.variable}>
-      <IncubationProgrammePage />
-    </div>
-  );
+  return <IncubationProgrammePage />;
 }

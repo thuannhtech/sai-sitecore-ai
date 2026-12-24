@@ -1,13 +1,5 @@
 import type { Metadata } from 'next';
-import { Urbanist } from 'next/font/google';
 import StartupsUpskillPage from '../../../../../components/sites/hkstp/startups-upskill-programme/StartupsUpskillPage';
-
-const urbanist = Urbanist({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-urbanist',
-});
 
 export const metadata: Metadata = {
   title: 'Startups Upskill Programme | Empower Your Team | HKSTP',
@@ -25,9 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function HkstpStartupsUpskillRoute() {
-  return (
-    <div className={urbanist.variable}>
-      <StartupsUpskillPage />
-    </div>
-  );
+  return <StartupsUpskillPage />;
 }
