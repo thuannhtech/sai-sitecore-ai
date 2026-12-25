@@ -998,6 +998,186 @@ export const StepWithTitle = (props: CommonPromoProps): JSX.Element => {
 };
 
 /**
+ * Common Variant: Supply & Support / Tapes & Labels / Genuine Supplies / SupplyMainPage
+ */
+export const SupplyAndSupport = (props: CommonPromoProps): JSX.Element => (
+  <ImageInBottom {...props} />
+);
+
+export const TapesAndLabels = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--tapes-and-labels h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col justify-between h-full min-h-[400px] md:min-h-[536px] rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface-alt)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="px-4 pt-8 sm:px-10 sm:pt-10 text-center sm:text-left">
+          {(data.title?.value || isEditing) && (
+            <ContentSdkText
+              field={data.title}
+              tag={data.titleTag}
+              className="text-[28px] leading-[36px] sm:text-[32px] sm:leading-[42px] font-bold text-[var(--common-color-title)] block"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={data.description}
+              className="mt-3 text-base leading-6 text-[var(--common-color-text)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+          {showCta1 && cta1?.url && (
+            <div className="mt-5 flex justify-center sm:justify-start">
+              <ContentSdkLink
+                field={cta1.url}
+                className="inline-flex items-center justify-center font-bold whitespace-nowrap rounded-[var(--common-radius-button)] px-7 py-2.5 min-w-[160px] text-sm md:text-base bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] hover:bg-[var(--common-color-primary-hover)] transition-colors no-underline"
+                style={{
+                  ...(cta1.bgColor ? { backgroundColor: cta1.bgColor } : {}),
+                  ...(cta1.textColor
+                    ? { color: cta1.textColor, border: `1px solid ${cta1.textColor}` }
+                    : {}),
+                }}
+              />
+            </div>
+          )}
+        </div>
+        <div className="w-full mt-4">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-cover object-bottom block mx-auto"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const GenuineSupplies = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h2');
+  const cta1 = data.ctas[0];
+  const showCta1 = Boolean(cta1?.url && (cta1.url.value?.href || cta1.url.value?.text || isEditing));
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--genuine-supplies h-full ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div
+        className="flex flex-col justify-between h-full min-h-[400px] md:min-h-[536px] rounded-[var(--common-radius-card)] overflow-hidden bg-[var(--common-color-surface-alt)]"
+        style={data.bgColor ? { backgroundColor: data.bgColor } : undefined}
+      >
+        <div className="px-4 pt-8 sm:px-10 sm:pt-10">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-5 text-center sm:text-left">
+            {(data.title?.value || isEditing) && (
+              <ContentSdkText
+                field={data.title}
+                tag={data.titleTag}
+                className="text-[28px] leading-[36px] sm:text-[32px] sm:leading-[42px] font-bold text-[var(--common-color-title)] block"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )}
+
+            {(data.description?.value || isEditing) && (
+              <ContentSdkRichText
+                field={data.description}
+                className="block sm:hidden text-base leading-[1.375] text-[var(--common-color-text)]"
+                style={data.textColor ? { color: data.textColor } : undefined}
+              />
+            )}
+
+            {showCta1 && cta1?.url && (
+              <div className="shrink-0 flex justify-center sm:justify-end">
+                <ContentSdkLink
+                  field={cta1.url}
+                  className="inline-flex items-center justify-center font-bold whitespace-nowrap rounded-[var(--common-radius-button)] px-7 py-2.5 min-w-[160px] text-sm md:text-base bg-[var(--common-color-primary)] text-[var(--common-color-primary-fg)] hover:bg-[var(--common-color-primary-hover)] transition-colors no-underline"
+                  style={{
+                    ...(cta1.bgColor ? { backgroundColor: cta1.bgColor } : {}),
+                    ...(cta1.textColor
+                      ? { color: cta1.textColor, border: `1px solid ${cta1.textColor}` }
+                      : {}),
+                  }}
+                />
+              </div>
+            )}
+          </div>
+
+          {(data.description?.value || isEditing) && (
+            <ContentSdkRichText
+              field={data.description}
+              className="hidden sm:block mt-3 text-base leading-6 text-[var(--common-color-text)]"
+              style={data.textColor ? { color: data.textColor } : undefined}
+            />
+          )}
+        </div>
+
+        <div className="w-full mt-4">
+          <PromoMedia
+            desktopImage={data.desktopImage}
+            mobileImage={data.mobileImage}
+            isEditing={isEditing}
+            imageClassName="w-full h-auto object-contain object-bottom block mx-auto"
+          />
+        </div>
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+export const SupplyMainPage = (props: CommonPromoProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+  if (!fields) return <EmptyDatasourceFallback page={page} params={params} isEditing={isEditing} />;
+
+  const data = normalizeFields(fields, 'h3');
+
+  return (
+    <SiteThemeWrapper
+      siteName={page?.siteName}
+      className={`common-promo common-promo--supply-main py-8 text-center ${params?.styles || ''}`.trim()}
+      id={data.htmlId || params?.RenderingIdentifier || undefined}
+    >
+      <div className="max-w-3xl mx-auto px-4">
+        {(data.title?.value || isEditing) && (
+          <ContentSdkText
+            field={data.title}
+            tag={data.titleTag}
+            className="text-[28px] md:text-[32px] font-bold text-[var(--common-color-title)] block"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+        {(data.description?.value || isEditing) && (
+          <ContentSdkRichText
+            field={data.description}
+            className="mt-2 text-base leading-6 text-[var(--common-color-text)]"
+            style={data.textColor ? { color: data.textColor } : undefined}
+          />
+        )}
+      </div>
+    </SiteThemeWrapper>
+  );
+};
+
+/**
  * Common Variant: No Action Block (Scriban: Promo - No Action Block)
  */
 export const NoActionBlock = (props: CommonPromoProps): JSX.Element => {

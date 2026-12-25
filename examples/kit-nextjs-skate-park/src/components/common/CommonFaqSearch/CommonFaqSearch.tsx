@@ -32,6 +32,10 @@ export const Default = (props: CommonFaqSearchProps): JSX.Element => (
   <FaqSearchInner {...props} variant="default" />
 );
 
+export const SupplySearch = (props: CommonFaqSearchProps): JSX.Element => (
+  <FaqSearchInner {...props} variant="supply" />
+);
+
 const FaqSearchInner = (
   props: CommonFaqSearchProps & { variant: 'default' | 'supply' }
 ): JSX.Element => {
