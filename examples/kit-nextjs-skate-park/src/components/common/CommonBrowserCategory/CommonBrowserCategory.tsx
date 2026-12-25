@@ -306,9 +306,3 @@ export const Default = (props: CommonBrowserCategoryProps): JSX.Element =>
 
 export const FaqByCategory = (props: CommonBrowserCategoryProps): JSX.Element =>
   BrowserCategoryBase(props, 'browser-category-faq');
-
-export const GtSuppliesByCategory = (props: CommonBrowserCategoryProps): JSX.Element =>
-  BrowserCategoryBase(props, 'browser-category-gt-supplies');
-
-export const SuppliesByCategory = (props: CommonBrowserCategoryProps): JSX.Element =>
-  BrowserCategoryBase(props, 'browser-category-supplies');
