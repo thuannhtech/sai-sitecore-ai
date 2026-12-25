@@ -104,102 +104,133 @@
    HKSTP Variant: HkstpHero
    ========================================================================== */
 .common-banner--hkstp-hero {
+  position: relative;
+  width: 100%;
   background-color: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
-  font-family: 'Urbanist', var(--common-font-sans), sans-serif;
+  border-bottom: 1px solid #e6e6e6;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.common-banner--hkstp-hero h1,
+.common-banner--hkstp-hero p,
+.common-banner--hkstp-hero a,
+.common-banner--hkstp-hero span {
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+  display: flex;
   align-items: center;
-  min-height: 520px;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-content {
-  order: 1;
-  padding: 64px 48px 64px 80px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 56px 40px 48px;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-media {
-  order: 2;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 24px 40px 24px 0;
+  justify-content: flex-end;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-video {
   width: 100%;
-  max-width: 560px;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center right;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-title {
-  font-size: 64px;
-  line-height: 1.08;
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1.1;
   font-weight: 700;
-  color: #111111;
+  color: #1f1f1f;
   margin: 0 0 24px;
   letter-spacing: -0.02em;
+  max-width: 560px;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-desc {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.65;
   color: #333333;
-  max-width: 520px;
+  max-width: 560px;
 }
 
 .common-banner--hkstp-hero .hkstp-hero-anchors {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 32px;
+  gap: 12px;
 }
 
+.common-banner--hkstp-hero .hkstp-hero-anchors a,
 .common-banner--hkstp-hero .hkstp-anchor-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-decoration: none;
-  color: #111111;
-  font-size: 16px;
+  color: #1f1f1f;
+  font-size: 15px;
   font-weight: 600;
   width: fit-content;
 }
 
+.common-banner--hkstp-hero .hkstp-hero-anchors a:hover,
 .common-banner--hkstp-hero .hkstp-anchor-link:hover {
-  color: #0055ff;
+  color: #0062e1;
 }
 
+.common-banner--hkstp-hero .hkstp-hero-anchors .num,
 .common-banner--hkstp-hero .hkstp-anchor-num {
-  color: #0055ff;
+  color: #9e9e9e;
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 22px;
+}
+
+.common-banner--hkstp-hero .hkstp-hero-anchors .arrow {
+  color: #0062e1;
   font-weight: 700;
-  min-width: 24px;
+  font-size: 15px;
 }
 
 @media (max-width: 767px) {
   .common-banner--hkstp-hero .hkstp-hero-inner {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     min-height: auto;
   }
 
   .common-banner--hkstp-hero .hkstp-hero-media {
-    order: 1;
-    padding: 20px 20px 0;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 0;
   }
 
   .common-banner--hkstp-hero .hkstp-hero-video {
-    max-width: 300px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .common-banner--hkstp-hero .hkstp-hero-content {
-    order: 2;
     padding: 24px 20px 36px;
   }
 

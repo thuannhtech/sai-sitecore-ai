@@ -1,0 +1,121 @@
+.common-co-incubation {
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  width: 100%;
+  padding: 72px 40px;
+  box-sizing: border-box;
+}
+
+.common-co-incubation *,
+.common-co-incubation *::before,
+.common-co-incubation *::after {
+  box-sizing: border-box;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.common-co-incubation .coincu-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.common-co-incubation .coincu-title {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 24px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.common-co-incubation .coincu-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d4d4d4;
+}
+
+.common-co-incubation .coincu-desc p {
+  margin: 0 0 18px;
+}
+
+.common-co-incubation .coincu-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.common-co-incubation .coincu-subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #d4d4d4;
+  margin: 0 0 24px;
+}
+
+.common-co-incubation .coincu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.common-co-incubation .coincu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.common-co-incubation .coincu-card:hover {
+  transform: translateY(-4px);
+}
+
+.common-co-incubation .coincu-logo-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.common-co-incubation .coincu-logo-circle img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.common-co-incubation .coincu-card-name {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #d4d4d4;
+}
+
+@media (max-width: 1024px) {
+  .common-co-incubation {
+    padding: 48px 20px;
+  }
+
+  .common-co-incubation .coincu-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .common-co-incubation .coincu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .common-co-incubation .coincu-grid {
+    grid-template-columns: 1fr;
+  }
+}

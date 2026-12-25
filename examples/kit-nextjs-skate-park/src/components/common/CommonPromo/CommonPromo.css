@@ -82,7 +82,14 @@
 .common-promo--hkstp-dark,
 .common-promo--hkstp-sidebar,
 .common-promo--hkstp-eco-card {
-  font-family: 'Urbanist', var(--common-font-sans), sans-serif;
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.common-promo--hkstp-card *,
+.common-promo--hkstp-dark *,
+.common-promo--hkstp-sidebar *,
+.common-promo--hkstp-eco-card * {
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* 1. HkstpProgramCard */
@@ -149,7 +156,7 @@
 
 /* 2. HkstpDarkIntro */
 .common-promo--hkstp-dark {
-  background-color: #1c1c1c;
+  background-color: #1f1f1f;
   color: #ffffff;
   padding: 64px 32px 64px 48px;
   height: 100%;
@@ -176,10 +183,12 @@
 
 /* 3. HkstpEcosystemSidebar */
 .common-promo--hkstp-sidebar {
-  background-color: #0055ff;
+  background-color: #0062e1;
   color: #ffffff;
-  padding: 56px 40px;
-  height: 100%;
+  padding: 40px 32px;
+  border-radius: 4px;
+  position: sticky;
+  top: 24px;
 }
 
 .common-promo--hkstp-sidebar .hkstp-ecosystem-sidebar {
